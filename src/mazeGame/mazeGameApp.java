@@ -11,6 +11,8 @@ import java.awt.FlowLayout;
 import javax.swing.SwingConstants;
 import java.awt.Font;
 import java.awt.Dimension;
+import java.awt.event.KeyAdapter;
+import java.awt.event.KeyEvent;
 
 /**
  * This is the main app/GUI of the game
@@ -30,6 +32,9 @@ public class mazeGameApp extends JFrame {
 	
 	protected int recordTime = 0; // update only if current time is LESS THAN record OR if record = 0.
 	protected int currentTime = 0; // use nanotime and update every second
+	
+	protected static Maze maze;
+	protected static Player player = new Player(100, 100, 5);
 
 	/**
 	 * Launch the application.
@@ -39,7 +44,7 @@ public class mazeGameApp extends JFrame {
 	        try {
 	            mazeGameApp frame = new mazeGameApp();
 	            frame.setVisible(true);
-	            frame.startMaze();
+	            frame.initMaze();
 	        } catch (Exception e) {
 	            e.printStackTrace();
 	        }
@@ -62,10 +67,10 @@ public class mazeGameApp extends JFrame {
 		mazeGame.add(settingsPanel, BorderLayout.WEST);
 		settingsPanel.setLayout(new GridLayout(4, 4, 0, 0));
 		
-		JPanel alg1Panel = new JPanel();
-		FlowLayout fl_alg1Panel = (FlowLayout) alg1Panel.getLayout();
-		fl_alg1Panel.setAlignment(FlowLayout.LEFT);
-		settingsPanel.add(alg1Panel);
+		JPanel timerPanel = new JPanel();
+		FlowLayout fl_timerPanel = (FlowLayout) timerPanel.getLayout();
+		fl_timerPanel.setAlignment(FlowLayout.LEFT);
+		settingsPanel.add(timerPanel);
 		
 		JPanel algsPanel = new JPanel();
 		FlowLayout fl_algsPanel = (FlowLayout) algsPanel.getLayout();
@@ -82,17 +87,39 @@ public class mazeGameApp extends JFrame {
 		alg2ChkBox.setFont(new Font("Tahoma", Font.PLAIN, 12));
 		algsPanel.add(alg2ChkBox);
 		
-		JPanel alg3Panel = new JPanel();
-		FlowLayout flowLayout_1 = (FlowLayout) alg3Panel.getLayout();
-		flowLayout_1.setAlignment(FlowLayout.LEFT);
-		settingsPanel.add(alg3Panel);
+		JPanel controlPanel = new JPanel();
+		FlowLayout fl_controlPanel = (FlowLayout) controlPanel.getLayout();
+		fl_controlPanel.setAlignment(FlowLayout.LEFT);
+		settingsPanel.add(controlPanel);
 		
-		JPanel alg4Panel = new JPanel();
-		FlowLayout flowLayout_2 = (FlowLayout) alg4Panel.getLayout();
-		flowLayout_2.setAlignment(FlowLayout.LEFT);
-		settingsPanel.add(alg4Panel);
+		JPanel initPanel = new JPanel();
+		FlowLayout fl_initPanel = (FlowLayout) initPanel.getLayout();
+		fl_initPanel.setAlignment(FlowLayout.LEFT);
+		settingsPanel.add(initPanel);
 		
 		mazePanel = new JPanel();
+		mazePanel.addKeyListener(new KeyAdapter() {
+			@Override
+			public void keyPressed(KeyEvent e) {
+				int key = e.getKeyCode();
+
+			    // Up (W or Up Arrow)
+			    if (key == KeyEvent.VK_W || key == KeyEvent.VK_UP) {
+			        
+			    }
+			    // Down (S or Down Arrow)
+			    if (key == KeyEvent.VK_S || key == KeyEvent.VK_DOWN) {
+			        
+			    }
+			    // Left (A or Left Arrow)
+			    if (key == KeyEvent.VK_A || key == KeyEvent.VK_LEFT) {
+			        
+			    }
+			    // Right (D or Right Arrow)
+			    if (key == KeyEvent.VK_D || key == KeyEvent.VK_RIGHT) {
+			    }
+			}
+		});
 		mazePanel.setLayout(new BorderLayout());
 		mazeGame.add(mazePanel, BorderLayout.CENTER);
 	}
@@ -100,13 +127,18 @@ public class mazeGameApp extends JFrame {
 	/*
 	 * Initializes a maze game
 	 */
-	private void startMaze() {
+	private void initMaze() {
 	    Node[][] nodeMap = new Node[cols][rows];
-	    Maze maze = new Maze(cols, rows, nodeMap);
+	    for (int i = 0; i < cols; i++) {
+	    	for (int j = 0; j < rows; i++) {
+	    		nodeMap[i][j] = new Node(null, null, i, j);
+	    	}
+	    }
+	    maze = new Maze(cols, rows, nodeMap);
 
-	    mazeGameApp.mazePanel.add(StdDrawEmbedded.getDrawPanel(), BorderLayout.CENTER);
-	    mazeGameApp.mazePanel.revalidate();
-	    mazeGameApp.mazePanel.repaint();
+	    mazePanel.add(StdDrawEmbedded.getDrawPanel(), BorderLayout.CENTER);
+	    mazePanel.revalidate();
+	    mazePanel.repaint();
 	    StdDrawEmbedded.enableDoubleBuffering();
 
 	    maze.draw();

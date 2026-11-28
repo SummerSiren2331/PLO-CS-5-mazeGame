@@ -9,7 +9,8 @@ import edu.princeton.cs.algs4.Stack;
 public class Path {
 	
 	// TODO: FIND WAY TO GET CURRENT ROW AND COLUMN TO PUSH INTO STACK
-	Stack<Node[][]> path = new Stack<>();
+	// Stack of Nodes instead of NodeMaps, use the coords of a nodemap and the coords of a player for functionality.
+	Stack<Node> path = new Stack<>();
 	
 	int currentRow;
 	int currentCol;

@@ -2,13 +2,13 @@ package mazeGame;
 
 /**
  * This class defines a character object
- * TODO: Make subclasses Player, Enemy, and Minotaur (boss battle!)
- * @author Alex Tra
+ * @author Alex Tra + Morgan Fidler
  */
 public class PlayerCharacter {
 	private int hp = 1;
 	private int stamina = 1;
 	private int dmg = 1;
+	protected int[] coords; // always COL first, then ROW
 	
 	private boolean canAtk = true;
 	
@@ -16,6 +16,7 @@ public class PlayerCharacter {
 		this.hp = hp;
 		this.stamina = stamina;
 		this.dmg = dmg;
+		this.coords = new int[] {0, 0}; // Always start at 0, 0, can modify with init of subclass
 	}
 
 	public int getHp() {

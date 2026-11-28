@@ -24,13 +24,13 @@ import edu.princeton.cs.algs4.StdRandom;
  */
 public class Maze {
     private final int cols, rows;   // dimension of maze
-    private boolean[][] north;      // is there a wall to north of cell (col, row)
-    private boolean[][] east;
-    private boolean[][] south;
-    private boolean[][] west;
+    protected boolean[][] north;      // is there a wall to north of cell (col, row)
+    protected boolean[][] east;
+    protected boolean[][] south;
+    protected boolean[][] west;
     private boolean[][] visited;
-    Node[][] nodeMap;
     private boolean isDone = false;
+    Node[][] nodeMap;
 
     public Maze(int cols, int rows, Node[][] nodeMap) {
     	this.nodeMap = nodeMap;

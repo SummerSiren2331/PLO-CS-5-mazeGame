@@ -25,7 +25,25 @@ public class mazeGameControl {
 		// (Player object).useInteractable(Interactables.SPELLSCROLL);
 	}
 	
-	protected static void move() {
-		
+	protected static void moveUp(PlayerCharacter pc) {
+		if (!(mazeGameApp.maze.north[pc.coords[0]] [pc.coords[1]])) {
+			pc.coords[1] += 1;
+			// Movement logic: update coords of character then repaint. try to avoid unnecessary repainting
+		}
+	}
+	protected static void moveDown(PlayerCharacter pc) {
+		if (!(mazeGameApp.maze.south[pc.coords[0]] [pc.coords[1]])) {
+			pc.coords[1] -= 1;
+		}
+	}
+	protected static void moveLeft(PlayerCharacter pc) {
+		if (!(mazeGameApp.maze.west[pc.coords[0]] [pc.coords[1]])) {
+			pc.coords[0] -= 1;
+		}
+	}
+	protected static void moveRight(PlayerCharacter pc) {
+		if (!(mazeGameApp.maze.east[pc.coords[0]] [pc.coords[1]])) {
+			pc.coords[0] += 1;
+		}
 	}
 }
