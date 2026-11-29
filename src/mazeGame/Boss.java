@@ -8,8 +8,8 @@ import edu.princeton.cs.algs4.StdRandom;
  */
 public class Boss extends PlayerCharacter {
 
-	public Boss(int hp, int stamina, int dmg) {
-		super(hp, stamina, dmg);
+	public Boss(int hp, int stamina, int dmg, int[] coords) {
+		super(hp, stamina, dmg, coords);
 	}
 	
 	// TODO: SPECIAL ATKS

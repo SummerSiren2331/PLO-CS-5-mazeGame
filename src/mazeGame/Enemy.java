@@ -6,8 +6,8 @@ package mazeGame;
  */
 public class Enemy extends PlayerCharacter {
 
-	public Enemy(int hp, int stamina, int dmg) {
-		super(hp, stamina, dmg);
+	public Enemy(int hp, int stamina, int dmg, int[] coords) {
+		super(hp, stamina, dmg, coords);
 	}
 	
 }

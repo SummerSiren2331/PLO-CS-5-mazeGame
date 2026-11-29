@@ -19,10 +19,9 @@ public class Player extends PlayerCharacter {
 	int helmetIndex = 3;
 	int trapIndex = 4;
 	*/
-	
 
-	public Player(int hp, int stamina, int dmg) {
-		super(hp, stamina, dmg);
+	public Player(int hp, int stamina, int dmg, int[] coords) {
+		super(hp, stamina, dmg, coords);
 		
 		// Sets player inventory to be empty upon creation
 		inventory.put(Interactables.SWORD, 0);

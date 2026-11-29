@@ -8,15 +8,17 @@ public class PlayerCharacter {
 	private int hp = 1;
 	private int stamina = 1;
 	private int dmg = 1;
-	protected int[] coords; // always COL first, then ROW
+	protected int[] coords = new int[] {1, 1}; // always COL first, then ROW. Always start at 1,1 as the maze uses a wall of cells for a border
 	
 	private boolean canAtk = true;
 	
-	public PlayerCharacter(int hp, int stamina, int dmg) {
+	public PlayerCharacter(int hp, int stamina, int dmg, int[] coords) {
 		this.hp = hp;
 		this.stamina = stamina;
 		this.dmg = dmg;
-		this.coords = new int[] {0, 0}; // Always start at 0, 0, can modify with init of subclass
+		if (coords == null) {
+			this.coords = new int[] {1, 1};
+		} else this.coords = coords; 
 	}
 
 	public int getHp() {

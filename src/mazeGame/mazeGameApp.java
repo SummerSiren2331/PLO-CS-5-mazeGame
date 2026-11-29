@@ -3,16 +3,25 @@ package mazeGame;
 import java.awt.EventQueue;
 import javax.swing.JFrame;
 import javax.swing.JPanel;
+import javax.swing.KeyStroke;
 import javax.swing.border.EmptyBorder;
 import java.awt.BorderLayout;
 import java.awt.GridLayout;
+
+import javax.swing.AbstractAction;
+import javax.swing.ActionMap;
+import javax.swing.InputMap;
 import javax.swing.JCheckBox;
+import javax.swing.JComponent;
+
 import java.awt.FlowLayout;
 import javax.swing.SwingConstants;
 import java.awt.Font;
 import java.awt.Dimension;
+import java.awt.event.ActionEvent;
 import java.awt.event.KeyAdapter;
 import java.awt.event.KeyEvent;
+import javax.swing.JLabel;
 
 /**
  * This is the main app/GUI of the game
@@ -24,17 +33,20 @@ public class mazeGameApp extends JFrame {
 	protected static int windowHeight = 540;
 
 	protected static final long serialVersionUID = 1L;
-	protected JPanel mazeGame;
+	protected static JPanel mazeGame;
 	protected static JPanel mazePanel;
 	
 	protected static int cols = 15;
 	protected static int rows = 15;
 	
+	protected static JLabel lblRecordTimer = new JLabel("recordTime");
 	protected int recordTime = 0; // update only if current time is LESS THAN record OR if record = 0.
+	protected static JLabel lblCurrentTimer = new JLabel("currentTime");
 	protected int currentTime = 0; // use nanotime and update every second
 	
 	protected static Maze maze;
-	protected static Player player = new Player(100, 100, 5);
+	protected static Player player = new Player(100, 100, 5, null);
+	
 
 	/**
 	 * Launch the application.
@@ -45,6 +57,7 @@ public class mazeGameApp extends JFrame {
 	            mazeGameApp frame = new mazeGameApp();
 	            frame.setVisible(true);
 	            frame.initMaze();
+	            
 	        } catch (Exception e) {
 	            e.printStackTrace();
 	        }
@@ -62,15 +75,28 @@ public class mazeGameApp extends JFrame {
 		mazeGame.setPreferredSize(new Dimension(500, 500));
 		mazeGame.setBorder(new EmptyBorder(5, 5, 5, 5));
 		setContentPane(mazeGame);
+		mazeGame.setFocusable(true);
+
+		mapControls();
 		
+		// create all the panels and such
 		JPanel settingsPanel = new JPanel();
 		mazeGame.add(settingsPanel, BorderLayout.WEST);
 		settingsPanel.setLayout(new GridLayout(4, 4, 0, 0));
 		
 		JPanel timerPanel = new JPanel();
-		FlowLayout fl_timerPanel = (FlowLayout) timerPanel.getLayout();
-		fl_timerPanel.setAlignment(FlowLayout.LEFT);
 		settingsPanel.add(timerPanel);
+		timerPanel.setLayout(new BorderLayout(0, 0));
+		
+		lblCurrentTimer = new JLabel("currentTime");
+		lblCurrentTimer.setFont(new Font("Tahoma", Font.BOLD, 24));
+		lblCurrentTimer.setHorizontalAlignment(SwingConstants.CENTER);
+		timerPanel.add(lblCurrentTimer, BorderLayout.NORTH);
+		
+		lblRecordTimer = new JLabel("recordTime");
+		lblRecordTimer.setHorizontalAlignment(SwingConstants.CENTER);
+		lblRecordTimer.setFont(new Font("Tahoma", Font.BOLD, 24));
+		timerPanel.add(lblRecordTimer, BorderLayout.SOUTH);
 		
 		JPanel algsPanel = new JPanel();
 		FlowLayout fl_algsPanel = (FlowLayout) algsPanel.getLayout();
@@ -98,30 +124,63 @@ public class mazeGameApp extends JFrame {
 		settingsPanel.add(initPanel);
 		
 		mazePanel = new JPanel();
-		mazePanel.addKeyListener(new KeyAdapter() {
-			@Override
-			public void keyPressed(KeyEvent e) {
-				int key = e.getKeyCode();
-
-			    // Up (W or Up Arrow)
-			    if (key == KeyEvent.VK_W || key == KeyEvent.VK_UP) {
-			        
-			    }
-			    // Down (S or Down Arrow)
-			    if (key == KeyEvent.VK_S || key == KeyEvent.VK_DOWN) {
-			        
-			    }
-			    // Left (A or Left Arrow)
-			    if (key == KeyEvent.VK_A || key == KeyEvent.VK_LEFT) {
-			        
-			    }
-			    // Right (D or Right Arrow)
-			    if (key == KeyEvent.VK_D || key == KeyEvent.VK_RIGHT) {
-			    }
-			}
-		});
 		mazePanel.setLayout(new BorderLayout());
 		mazeGame.add(mazePanel, BorderLayout.CENTER);
+	}
+
+	/*
+	 * Controls should be mapped in the GUI method for focus reasons
+	 * This method only maps out controls, the actual functions are found in the control class
+	 */
+	private void mapControls() {
+		// For control handling: map inputs to specific actions
+		InputMap inputMap = mazeGame.getInputMap(JComponent.WHEN_IN_FOCUSED_WINDOW);
+		ActionMap actionMap = mazeGame.getActionMap();
+
+		// Theoretically, we could load binding values from a settings file
+		inputMap.put(KeyStroke.getKeyStroke(KeyEvent.VK_W, 0), "moveUp");
+		inputMap.put(KeyStroke.getKeyStroke(KeyEvent.VK_UP, 0), "moveUp");
+
+		inputMap.put(KeyStroke.getKeyStroke(KeyEvent.VK_S, 0), "moveDown");
+		inputMap.put(KeyStroke.getKeyStroke(KeyEvent.VK_DOWN, 0), "moveDown");
+
+		inputMap.put(KeyStroke.getKeyStroke(KeyEvent.VK_A, 0), "moveLeft");
+		inputMap.put(KeyStroke.getKeyStroke(KeyEvent.VK_LEFT, 0), "moveLeft");
+
+		inputMap.put(KeyStroke.getKeyStroke(KeyEvent.VK_D, 0), "moveRight");
+		inputMap.put(KeyStroke.getKeyStroke(KeyEvent.VK_RIGHT, 0), "moveRight");
+
+		// define the actions
+		actionMap.put("moveUp", new AbstractAction() {
+		    @Override
+		    public void actionPerformed(ActionEvent e) {
+		    	System.out.println("KEY DETECTED");
+		    	mazeGameControl.moveUp(player);
+		    	
+		        
+		    }
+		});
+		actionMap.put("moveDown", new AbstractAction() {
+		    @Override
+		    public void actionPerformed(ActionEvent e) {
+		        mazeGameControl.moveDown(player);
+		        System.out.println("KEY DETECTED");
+		    }
+		});
+		actionMap.put("moveLeft", new AbstractAction() {
+		    @Override
+		    public void actionPerformed(ActionEvent e) {
+		        mazeGameControl.moveLeft(player);
+		        System.out.println("KEY DETECTED");
+		    }
+		});
+		actionMap.put("moveRight", new AbstractAction() {
+		    @Override
+		    public void actionPerformed(ActionEvent e) {
+		        mazeGameControl.moveRight(player);
+		        System.out.println("KEY DETECTED");
+		    }
+		});
 	}
 
 	/*
@@ -130,7 +189,7 @@ public class mazeGameApp extends JFrame {
 	private void initMaze() {
 	    Node[][] nodeMap = new Node[cols][rows];
 	    for (int i = 0; i < cols; i++) {
-	    	for (int j = 0; j < rows; i++) {
+	    	for (int j = 0; j < rows; j++) {
 	    		nodeMap[i][j] = new Node(null, null, i, j);
 	    	}
 	    }
@@ -142,7 +201,7 @@ public class mazeGameApp extends JFrame {
 	    StdDrawEmbedded.enableDoubleBuffering();
 
 	    maze.draw();
-	    mazeGameControl.spellScrollSolve(maze); // Remove before shipping, use only to use the scroll
+	    // mazeGameControl.spellScrollSolve(maze); // Remove before shipping, use only to use the scroll
 	}
 
 	

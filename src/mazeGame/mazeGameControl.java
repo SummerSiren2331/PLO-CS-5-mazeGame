@@ -25,25 +25,65 @@ public class mazeGameControl {
 		// (Player object).useInteractable(Interactables.SPELLSCROLL);
 	}
 	
-	protected static void moveUp(PlayerCharacter pc) {
-		if (!(mazeGameApp.maze.north[pc.coords[0]] [pc.coords[1]])) {
+	public static void makeTurn() {
+		// TODO move all enemies closer to the player, doesn't have to always be the best path either. Let them be dumb.
+		// This method is called AFTER the player makes their movements, and BEFORE the repaint
+		mazeGameApp.lblCurrentTimer.setText(Integer.toString(mazeGameApp.player.coords[0]));
+		System.out.println(", Enemies have moved");
+	}
+	
+	public static void move()
+	
+	public static void moveUp(PlayerCharacter pc) {
+		int px = pc.coords[0];
+		int py = pc.coords[1];
+		boolean[][] boolArr = mazeGameApp.maze.north;
+		boolean hasWall = boolArr[px][py]; // Does this coordinate have a wall to the north?
+		if (!hasWall) { // If no wall, allow movement
 			pc.coords[1] += 1;
-			// Movement logic: update coords of character then repaint. try to avoid unnecessary repainting
+			System.out.println(", Movement allowed");
+			makeTurn();
+			StdDrawEmbedded.circle(int, ALLBITS, ABORT);
+			// TODO Movement logic: update coords of character then repaint. try to avoid unnecessary repainting
 		}
 	}
-	protected static void moveDown(PlayerCharacter pc) {
-		if (!(mazeGameApp.maze.south[pc.coords[0]] [pc.coords[1]])) {
+	public static void moveDown(PlayerCharacter pc) {
+		int px = pc.coords[0];
+		int py = pc.coords[1];
+		boolean[][] boolArr = mazeGameApp.maze.south;
+		boolean hasWall = boolArr[px][py]; // Does this coordinate have a wall to the north?
+		if (!hasWall) { // If no wall, allow movement
 			pc.coords[1] -= 1;
+			System.out.println(", Movement allowed");
+			makeTurn();
+			//repaint
+			// TODO Movement logic: update coords of character then repaint. try to avoid unnecessary repainting
 		}
 	}
-	protected static void moveLeft(PlayerCharacter pc) {
-		if (!(mazeGameApp.maze.west[pc.coords[0]] [pc.coords[1]])) {
+	public static void moveLeft(PlayerCharacter pc) {
+		int px = pc.coords[0];
+		int py = pc.coords[1];
+		boolean[][] boolArr = mazeGameApp.maze.west;
+		boolean hasWall = boolArr[px][py]; // Does this coordinate have a wall to the north?
+		if (!hasWall) { // If no wall, allow movement
 			pc.coords[0] -= 1;
+			System.out.println(", Movement allowed");
+			makeTurn();
+			//repaint
+			// TODO Movement logic: update coords of character then repaint. try to avoid unnecessary repainting
 		}
 	}
-	protected static void moveRight(PlayerCharacter pc) {
-		if (!(mazeGameApp.maze.east[pc.coords[0]] [pc.coords[1]])) {
+	public static void moveRight(PlayerCharacter pc) {
+		int px = pc.coords[0];
+		int py = pc.coords[1];
+		boolean[][] boolArr = mazeGameApp.maze.east;
+		boolean hasWall = boolArr[px][py]; // Does this coordinate have a wall to the north?
+		if (!hasWall) { // If no wall, allow movement
 			pc.coords[0] += 1;
+			System.out.println(", Movement allowed");
+			makeTurn();
+			//repaint
+			// TODO Movement logic: update coords of character then repaint. try to avoid unnecessary repainting
 		}
 	}
 }
