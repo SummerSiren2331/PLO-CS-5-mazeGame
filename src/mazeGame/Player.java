@@ -4,7 +4,7 @@ import edu.princeton.cs.algs4.ST;
 
 /**
  * 
- * @author Alex Tra
+ * @author Alex Tra + Morgan Fidler
  */
 public class Player extends PlayerCharacter {
 	
@@ -80,6 +80,7 @@ public class Player extends PlayerCharacter {
 		
 		if (item == Interactables.HELMET) {
 			// SHOULD THIS REMOVE X AMOUNT OF DMG FROM ENEMY IF ONE IS IN INVENTORY???
+			// Multiply by 0.5x?
 		}
 		
 		if (item == Interactables.TRAP) {

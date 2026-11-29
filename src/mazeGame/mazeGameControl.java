@@ -32,8 +32,6 @@ public class mazeGameControl {
 		System.out.println(", Enemies have moved");
 	}
 	
-	public static void move()
-	
 	public static void moveUp(PlayerCharacter pc) {
 		int px = pc.coords[0];
 		int py = pc.coords[1];
@@ -43,7 +41,9 @@ public class mazeGameControl {
 			pc.coords[1] += 1;
 			System.out.println(", Movement allowed");
 			makeTurn();
-			StdDrawEmbedded.circle(int, ALLBITS, ABORT);
+			
+			StdDrawEmbedded.circle(px + 1.5, py + 1.5, 0.5);
+			StdDrawEmbedded.show();
 			// TODO Movement logic: update coords of character then repaint. try to avoid unnecessary repainting
 		}
 	}
@@ -56,6 +56,7 @@ public class mazeGameControl {
 			pc.coords[1] -= 1;
 			System.out.println(", Movement allowed");
 			makeTurn();
+			StdDrawEmbedded.circle(px, py, 1);
 			//repaint
 			// TODO Movement logic: update coords of character then repaint. try to avoid unnecessary repainting
 		}
@@ -69,6 +70,7 @@ public class mazeGameControl {
 			pc.coords[0] -= 1;
 			System.out.println(", Movement allowed");
 			makeTurn();
+			StdDrawEmbedded.circle(px, py, 1);
 			//repaint
 			// TODO Movement logic: update coords of character then repaint. try to avoid unnecessary repainting
 		}
@@ -82,6 +84,7 @@ public class mazeGameControl {
 			pc.coords[0] += 1;
 			System.out.println(", Movement allowed");
 			makeTurn();
+			StdDrawEmbedded.circle(px, py, 1);
 			//repaint
 			// TODO Movement logic: update coords of character then repaint. try to avoid unnecessary repainting
 		}
