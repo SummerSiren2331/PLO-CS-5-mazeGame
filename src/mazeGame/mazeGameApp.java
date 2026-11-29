@@ -67,6 +67,7 @@ public class mazeGameApp extends JFrame {
 	    
 	    int BILLION = 1_000_000_000;
 	    start = System.nanoTime();
+	    // TODO: implement time tracking
 	}
 
 	/**
@@ -150,7 +151,7 @@ public class mazeGameApp extends JFrame {
 		JButton btnGenerate = new JButton("GENERATE \nMAZE");
 		btnGenerate.setPreferredSize(new Dimension(420, 115));
 		btnGenerate.setFont(new Font("Tahoma", Font.BOLD, 44));
-		btnGenerate.addActionListener(e -> initMaze());
+		// btnGenerate.addActionListener(e -> initMaze()); // TODO: make it so the old maze is done away with or set to invisible
 		initPanel.add(btnGenerate);
 		
 		mazePanel = new JPanel();
