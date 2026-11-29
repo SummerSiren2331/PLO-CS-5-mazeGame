@@ -9,7 +9,7 @@ import edu.princeton.cs.algs4.ST;
 public class Player extends PlayerCharacter {
 	
 	//private int[] inventory = new int[4];
-	private ST<Interactables, Integer> inventory = new ST<>();
+	protected ST<Interactables, Integer> inventory = new ST<>();
 	
 	/*
 	// SWORD, POTION, SPELLSCROLL, HELMET, TRAP
@@ -30,30 +30,6 @@ public class Player extends PlayerCharacter {
 		inventory.put(Interactables.HELMET, 0);
 		inventory.put(Interactables.TRAP, 0);
 		
-		if (inventory.get(Interactables.SWORD) > 0) setCanAtk(true);
-		else setCanAtk(false);
-	}
-	
-	public void pickUpInteractable(Interactables item) {
-		// TODO: FIGURE OUT HOW TO SEE IF CURRENT POSITION CONTAINS INTERACTABLE AND ADD TO INVENTORY
-		
-		// ARRAY CODE IF INVENTORY IS AN ARRAY
-		/*
-		if (inventory.length == 0) {
-			throw new IllegalArgumentException("Inventory isn't set properly");
-		}
-		
-		if (item == Interactables.SWORD) inventory[swordIndex] += 1;
-		else if (item == Interactables.POTION) inventory[potionIndex] += 1;
-		else if (item == Interactables.SPELLSCROLL) inventory[spellIndex] += 1;
-		else if (item == Interactables.HELMET) inventory[helmetIndex] += 1;
-		else inventory[trapIndex] += 1;
-		*/
-		
-		// SYMBOL TABLE CODE IF INVENTORY IS A SYMBOL TABLE
-		inventory.put(item, inventory.get(item) + 1);
-		
-		// might be better placed elsewhere
 		if (inventory.get(Interactables.SWORD) > 0) setCanAtk(true);
 		else setCanAtk(false);
 	}

@@ -19,7 +19,6 @@ import javax.swing.SwingConstants;
 import java.awt.Font;
 import java.awt.Dimension;
 import java.awt.event.ActionEvent;
-import java.awt.event.KeyAdapter;
 import java.awt.event.KeyEvent;
 import javax.swing.JLabel;
 
@@ -45,6 +44,7 @@ public class mazeGameApp extends JFrame {
 	protected int currentTime = 0; // use nanotime and update every second
 	
 	protected static Maze maze;
+	protected static Node[][] nodeMap;
 	protected static Player player = new Player(100, 100, 5, null);
 	
 
@@ -187,7 +187,7 @@ public class mazeGameApp extends JFrame {
 	 * Initializes a maze game
 	 */
 	private void initMaze() {
-	    Node[][] nodeMap = new Node[cols][rows];
+	    nodeMap = new Node[cols][rows];
 	    for (int i = 0; i < cols; i++) {
 	    	for (int j = 0; j < rows; j++) {
 	    		nodeMap[i][j] = new Node(null, null, i, j);

@@ -89,4 +89,20 @@ public class mazeGameControl {
 			// TODO Movement logic: update coords of character then repaint. try to avoid unnecessary repainting
 		}
 	}
+	
+	public void pickUpInteractable(Player pc) {
+		// TODO: FIGURE OUT HOW TO SEE IF CURRENT POSITION CONTAINS INTERACTABLE AND ADD TO INVENTORY
+		// Use player.coords[0] and player.coords[1] for x/y coordinates, then check the nodemap for contents
+		// If contents have a type of interactable, add to inventory
+		
+		int px = pc.coords[0];
+		int py = pc.coords[1];
+		Interactables item = mazeGameApp.nodeMap.containsInteractable(px, py, mazeGameApp.nodeMap);
+		
+		pc.inventory.put(item, pc.inventory.get(item) + 1);
+		
+		// might be better placed elsewhere
+		if (pc.inventory.get(Interactables.SWORD) > 0) pc.setCanAtk(true);
+		else setCanAtk(false);
+	}
 }
