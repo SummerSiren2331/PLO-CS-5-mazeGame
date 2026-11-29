@@ -21,6 +21,7 @@ import java.awt.Dimension;
 import java.awt.event.ActionEvent;
 import java.awt.event.KeyEvent;
 import javax.swing.JLabel;
+import javax.swing.JButton;
 
 /**
  * This is the main app/GUI of the game
@@ -47,6 +48,7 @@ public class mazeGameApp extends JFrame {
 	protected static Node[][] nodeMap;
 	protected static Player player = new Player(100, 100, 5, null);
 	
+	protected static long start;
 
 	/**
 	 * Launch the application.
@@ -62,6 +64,9 @@ public class mazeGameApp extends JFrame {
 	            e.printStackTrace();
 	        }
 	    });
+	    
+	    int BILLION = 1_000_000_000;
+	    start = System.nanoTime();
 	}
 
 	/**
@@ -85,6 +90,8 @@ public class mazeGameApp extends JFrame {
 		settingsPanel.setLayout(new GridLayout(4, 4, 0, 0));
 		
 		JPanel timerPanel = new JPanel();
+		timerPanel.setPreferredSize(new Dimension(420, 135));
+		timerPanel.setSize(new Dimension(420, 80));
 		settingsPanel.add(timerPanel);
 		timerPanel.setLayout(new BorderLayout(0, 0));
 		
@@ -98,7 +105,13 @@ public class mazeGameApp extends JFrame {
 		lblRecordTimer.setFont(new Font("Tahoma", Font.BOLD, 24));
 		timerPanel.add(lblRecordTimer, BorderLayout.SOUTH);
 		
+		JLabel lblTime = new JLabel("<html>00:00<br>00:00</html>");
+		lblTime.setFont(new Font("Tahoma", Font.PLAIN, 18));
+		lblTime.setHorizontalAlignment(SwingConstants.CENTER);
+		timerPanel.add(lblTime, BorderLayout.CENTER);
+		
 		JPanel algsPanel = new JPanel();
+		algsPanel.setPreferredSize(new Dimension(420, 135));
 		FlowLayout fl_algsPanel = (FlowLayout) algsPanel.getLayout();
 		fl_algsPanel.setAlignment(FlowLayout.LEFT);
 		settingsPanel.add(algsPanel);
@@ -108,20 +121,37 @@ public class mazeGameApp extends JFrame {
 		alg1ChkBox.setFont(new Font("Tahoma", Font.PLAIN, 12));
 		algsPanel.add(alg1ChkBox);
 		
-		JCheckBox alg2ChkBox = new JCheckBox("New check box");
+		JCheckBox alg2ChkBox = new JCheckBox("BFS");
 		alg2ChkBox.setVerticalAlignment(SwingConstants.TOP);
 		alg2ChkBox.setFont(new Font("Tahoma", Font.PLAIN, 12));
 		algsPanel.add(alg2ChkBox);
 		
 		JPanel controlPanel = new JPanel();
+		controlPanel.setPreferredSize(new Dimension(420, 135));
 		FlowLayout fl_controlPanel = (FlowLayout) controlPanel.getLayout();
 		fl_controlPanel.setAlignment(FlowLayout.LEFT);
 		settingsPanel.add(controlPanel);
+		
+		JCheckBox swordChkBox = new JCheckBox("Attack without Sword?");
+		swordChkBox.setVerticalAlignment(SwingConstants.TOP);
+		swordChkBox.setFont(new Font("Tahoma", Font.PLAIN, 12));
+		controlPanel.add(swordChkBox);
+		
+		JCheckBox pathChkBox = new JCheckBox("Show path to start");
+		pathChkBox.setVerticalAlignment(SwingConstants.TOP);
+		pathChkBox.setFont(new Font("Tahoma", Font.PLAIN, 12));
+		controlPanel.add(pathChkBox);
 		
 		JPanel initPanel = new JPanel();
 		FlowLayout fl_initPanel = (FlowLayout) initPanel.getLayout();
 		fl_initPanel.setAlignment(FlowLayout.LEFT);
 		settingsPanel.add(initPanel);
+		
+		JButton btnGenerate = new JButton("GENERATE \nMAZE");
+		btnGenerate.setPreferredSize(new Dimension(420, 115));
+		btnGenerate.setFont(new Font("Tahoma", Font.BOLD, 44));
+		btnGenerate.addActionListener(e -> initMaze());
+		initPanel.add(btnGenerate);
 		
 		mazePanel = new JPanel();
 		mazePanel.setLayout(new BorderLayout());
