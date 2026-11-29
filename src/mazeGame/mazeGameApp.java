@@ -103,7 +103,7 @@ public class mazeGameApp extends JFrame {
 		fl_algsPanel.setAlignment(FlowLayout.LEFT);
 		settingsPanel.add(algsPanel);
 		
-		JCheckBox alg1ChkBox = new JCheckBox("New check box");
+		JCheckBox alg1ChkBox = new JCheckBox("DFS ");
 		alg1ChkBox.setVerticalAlignment(SwingConstants.TOP);
 		alg1ChkBox.setFont(new Font("Tahoma", Font.PLAIN, 12));
 		algsPanel.add(alg1ChkBox);
@@ -156,8 +156,7 @@ public class mazeGameApp extends JFrame {
 		    public void actionPerformed(ActionEvent e) {
 		    	System.out.println("KEY DETECTED");
 		    	mazeGameControl.moveUp(player);
-		    	
-		        
+		    	maze.draw();
 		    }
 		});
 		actionMap.put("moveDown", new AbstractAction() {
@@ -165,6 +164,7 @@ public class mazeGameApp extends JFrame {
 		    public void actionPerformed(ActionEvent e) {
 		        mazeGameControl.moveDown(player);
 		        System.out.println("KEY DETECTED");
+		        maze.draw();
 		    }
 		});
 		actionMap.put("moveLeft", new AbstractAction() {
@@ -172,6 +172,7 @@ public class mazeGameApp extends JFrame {
 		    public void actionPerformed(ActionEvent e) {
 		        mazeGameControl.moveLeft(player);
 		        System.out.println("KEY DETECTED");
+		        maze.draw();
 		    }
 		});
 		actionMap.put("moveRight", new AbstractAction() {
@@ -179,6 +180,7 @@ public class mazeGameApp extends JFrame {
 		    public void actionPerformed(ActionEvent e) {
 		        mazeGameControl.moveRight(player);
 		        System.out.println("KEY DETECTED");
+		        maze.draw();
 		    }
 		});
 	}
