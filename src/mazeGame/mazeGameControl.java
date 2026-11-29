@@ -97,7 +97,7 @@ public class mazeGameControl {
 		
 		int px = pc.coords[0];
 		int py = pc.coords[1];
-		Interactables item = mazeGameApp.nodeMap.containsInteractable(px, py, mazeGameApp.nodeMap);
+		Interactables item = containsInteractable(px, py, mazeGameApp.nodeMap);
 		
 		pc.inventory.put(item, pc.inventory.get(item) + 1);
 		
