@@ -11,6 +11,8 @@ public class mazeGameControl {
 	// USE KEYLISTENER FROM SWING??
 	// POTENTIALLY.
 	
+	static Path playerPath = new Path();
+	
 	// Returns color based on enum (or is there a better way to do this?)
 	public Color setColor(Palette p) {
 		return new Color(255, 255, 255);
@@ -47,6 +49,8 @@ public class mazeGameControl {
 			StdDrawEmbedded.show();
 			// TODO Movement logic: update coords of character then repaint. try to avoid unnecessary repainting
 		}
+		
+		playerPath.addToPath(pc.coords);
 	}
 	public static void moveDown(PlayerCharacter pc) {
 		int px = pc.coords[0];
@@ -63,6 +67,7 @@ public class mazeGameControl {
 			//repaint
 			// TODO Movement logic: update coords of character then repaint. try to avoid unnecessary repainting
 		}
+		playerPath.addToPath(pc.coords);
 	}
 	public static void moveLeft(PlayerCharacter pc) {
 		int px = pc.coords[0];
@@ -79,6 +84,7 @@ public class mazeGameControl {
 			//repaint
 			// TODO Movement logic: update coords of character then repaint. try to avoid unnecessary repainting
 		}
+		playerPath.addToPath(pc.coords);
 	}
 	public static void moveRight(PlayerCharacter pc) {
 		int px = pc.coords[0];
@@ -95,6 +101,7 @@ public class mazeGameControl {
 			//repaint
 			// TODO Movement logic: update coords of character then repaint. try to avoid unnecessary repainting
 		}
+		playerPath.addToPath(pc.coords);
 	}
 	
 	/*
