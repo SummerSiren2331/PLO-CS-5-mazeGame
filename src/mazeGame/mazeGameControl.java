@@ -90,19 +90,55 @@ public class mazeGameControl {
 		}
 	}
 	
+	/*
+	 * Performs the logic to pick up an Interactable, add it to inventory, then returns what was picked up
+	 */
 	public static Interactables pickUpInteractable(Player pc) {
-		// TODO: FIGURE OUT HOW TO SEE IF CURRENT POSITION CONTAINS INTERACTABLE AND ADD TO INVENTORY
-		// Use player.coords[0] and player.coords[1] for x/y coordinates, then check the nodemap for contents
-		// If contents have a type of interactable, add to inventory
-		
 		int px = pc.coords[0];
 		int py = pc.coords[1];
-		Interactables item = containsInteractable(px, py, mazeGameApp.nodeMap);
-		
+		// 
+		Interactables item = mazeGameApp.nodeMap[px][py].containsInteractable(px, py, mazeGameApp.nodeMap);
 		pc.inventory.put(item, pc.inventory.get(item) + 1);
 		
 		// might be better placed elsewhere
 		if (pc.inventory.get(Interactables.SWORD) > 0) pc.setCanAtk(true);
-		else setCanAtk(false);
+		else pc.setCanAtk(false);
+		
+		return item;
 	}
+	
+	public void useInteractable(Player pc, Interactables item) {
+        // Checks if any are in the inventory
+        if (pc.inventory.get(item) == 0) {
+            System.out.println(String.format("Can't use item [ %s ]. None in inventory.", item));
+        }
+
+        if (item == Interactables.SWORD) {
+            // SHOULD THIS INCREASE DMG OR ONLY ALLOW THE PLAYER TO ATK IF THEY HAVE A SWORD IN THEIR INVENTORY???
+
+        }
+        
+        if (item == Interactables.POTION) {
+            pc.setHp(pc.getHp() + 20); // make it so it does not go over max
+
+            if (pc.getHp() > 100) {
+                pc.setHp(100);
+            }
+        }
+
+        if (item == Interactables.SPELLSCROLL) {
+            mazeGameApp.maze.solve();
+        }
+
+        if (item == Interactables.HELMET) {
+            // SHOULD THIS REMOVE X AMOUNT OF DMG FROM ENEMY IF ONE IS IN INVENTORY???
+            // Multiply by 0.5x?
+        }
+
+        if (item == Interactables.TRAP) {
+
+        }
+
+        if (item == Interactables.POTION || item == Interactables.SPELLSCROLL) pc.inventory.put(item, pc.inventory.get(item) - 1);
+    }
 }
