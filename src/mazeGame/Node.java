@@ -29,13 +29,19 @@ public class Node {
 	 */
 	public Interactables containsInteractable(int px, int py, Node[][] nodeMap) {
 		// Create a copy to defend data
-		Queue<PlayerCharacter> q = new Queue<>();
+		Queue<Object> q = new Queue<>(); // Enqueue all objects in the contents array
 		for (PlayerCharacter pc : nodeMap[px][py].contents) {
 			q.enqueue(pc);
 		}
 		
+		// Returns the first instance of an Interactable. Could be improved by returning an iterable.
 		while (!q.isEmpty()) {
-			if (q.peek().getClass() == Interactables.class);
+			if (q.peek() instanceof Interactables) {
+				return (Interactables)q.dequeue();
+			}
 		}
+		
+		// If no interactable is present, return null.
+		return null;
 	}
 }

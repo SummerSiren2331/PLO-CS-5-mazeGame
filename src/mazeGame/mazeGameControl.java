@@ -90,7 +90,7 @@ public class mazeGameControl {
 		}
 	}
 	
-	public void pickUpInteractable(Player pc) {
+	public static Interactables pickUpInteractable(Player pc) {
 		// TODO: FIGURE OUT HOW TO SEE IF CURRENT POSITION CONTAINS INTERACTABLE AND ADD TO INVENTORY
 		// Use player.coords[0] and player.coords[1] for x/y coordinates, then check the nodemap for contents
 		// If contents have a type of interactable, add to inventory
