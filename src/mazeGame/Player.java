@@ -19,7 +19,6 @@ public class Player extends PlayerCharacter {
 	int helmetIndex = 3;
 	int trapIndex = 4;
 	*/
-
 	public Player(int hp, int stamina, int dmg, int[] coords) {
 		super(hp, stamina, dmg, coords);
 		
@@ -32,38 +31,6 @@ public class Player extends PlayerCharacter {
 		
 		if (inventory.get(Interactables.SWORD) > 0) setCanAtk(true);
 		else setCanAtk(false);
-	}
-	
-	public void useInteractable(Interactables item) {
-		// Checks if any are in the inventory
-		if (inventory.get(item) == 0) {
-			System.out.println(String.format("Can't use item [ %s ]. None in inventory.", item));
-		}
-		
-		// TODO: FIGURE OUT CODE FOR USING AN ITEM DEPENDING ON WHAT IT IS
-		if (item == Interactables.SWORD) {
-			// SHOULD THIS INCREASE DMG OR ONLY ALLOW THE PLAYER TO ATK IF THEY HAVE A SWORD IN THEIR INVENTORY???
-		}
-		
-		if (item == Interactables.POTION) {
-			setHp(getHp() + 1);
-		}
-		
-		if (item == Interactables.SPELLSCROLL) {
-			// TODO: FIGURE OUT HOW TO PASS IN MAZE FOR PLAYER
-			//mazeGameControl.spellScrollSolve();
-		}
-		
-		if (item == Interactables.HELMET) {
-			// SHOULD THIS REMOVE X AMOUNT OF DMG FROM ENEMY IF ONE IS IN INVENTORY???
-			// Multiply by 0.5x?
-		}
-		
-		if (item == Interactables.TRAP) {
-			
-		}
-		
-		inventory.put(item, inventory.get(item) - 1);
 	}
 
 }
