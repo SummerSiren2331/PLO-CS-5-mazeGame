@@ -11,6 +11,8 @@ public class Player extends PlayerCharacter {
 	//private int[] inventory = new int[4];
 	protected ST<Interactables, Integer> inventory = new ST<>();
 	
+	private int maxHP;
+	
 	/*
 	// SWORD, POTION, SPELLSCROLL, HELMET, TRAP
 	int swordIndex = 0;
@@ -22,6 +24,8 @@ public class Player extends PlayerCharacter {
 	public Player(int hp, int stamina, int dmg, int[] coords) {
 		super(hp, stamina, dmg, coords);
 		
+		maxHP = hp;
+		
 		// Sets player inventory to be empty upon creation
 		inventory.put(Interactables.SWORD, 0);
 		inventory.put(Interactables.POTION, 0);
@@ -31,6 +35,10 @@ public class Player extends PlayerCharacter {
 		
 		if (inventory.get(Interactables.SWORD) > 0) setCanAtk(true);
 		else setCanAtk(false);
+	}
+
+	public int getMaxHP() {
+		return maxHP;
 	}
 
 }

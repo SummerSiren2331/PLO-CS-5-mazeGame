@@ -135,8 +135,8 @@ public class mazeGameControl {
         if (item == Interactables.POTION) {
             pc.setHp(pc.getHp() + 20); // make it so it does not go over max
 
-            if (pc.getHp() > 100) {
-                pc.setHp(100);
+            if (pc.getHp() > pc.getMaxHP()) {
+                pc.setHp(pc.getMaxHP());
             }
         }
 
