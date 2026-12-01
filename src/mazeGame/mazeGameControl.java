@@ -2,6 +2,8 @@ package mazeGame;
 
 import java.awt.Color;
 
+import edu.princeton.cs.algs4.StdDraw;
+
 /**
  * This class contains all the helper methods used by the app/GUI. For now, leave everything public
  * @author Morgan Fidler, Alex Tra
@@ -10,8 +12,8 @@ public class mazeGameControl {
 	// TODO: First, plan how to control character movement
 	// USE KEYLISTENER FROM SWING??
 	// POTENTIALLY.
-	
-	static Path playerPath = new Path();
+	//private static  oldIcon;
+	private static Path playerPath = new Path();
 	
 	// Returns color based on enum (or is there a better way to do this?)
 	public Color setColor(Palette p) {
@@ -42,7 +44,15 @@ public class mazeGameControl {
 		boolean hasWall = boolArr[px][py]; // Does this coordinate have a wall to the north?
 		if (!hasWall) { // If no wall, allow movement
 			pc.coords[1] += 1;
-			System.out.println(", Movement allowed");
+			// System.out.println(", Movement allowed"); // DEBUG
+			
+			StdDrawEmbedded.picture(px, py, "src/srcUtil/test-delete.png");
+			//StdDrawEmbedded.picture(px, py, null, py, px, py), py, null)
+			// create new object using player icon
+			// draw player icon object
+			// set old player object to invisible (or trash)
+			// set old player object pointer to current player object pointer
+			
 			makeTurn();
 			
 			StdDrawEmbedded.circle(px + 0.5, py + 1.5, 0.5);

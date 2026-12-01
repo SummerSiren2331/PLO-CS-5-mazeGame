@@ -36,8 +36,8 @@ public class mazeGameApp extends JFrame {
 	protected static JPanel mazeGame;
 	protected static JPanel mazePanel;
 	
-	protected static int cols = 15;
-	protected static int rows = 15;
+	protected static int cols = 20;
+	protected static int rows = 20;
 	
 	protected static JLabel lblRecordTimer = new JLabel("recordTime");
 	protected int recordTime = 0; // update only if current time is LESS THAN record OR if record = 0.

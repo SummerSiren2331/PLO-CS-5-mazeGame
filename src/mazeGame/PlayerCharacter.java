@@ -19,6 +19,7 @@ public class PlayerCharacter {
 		if (coords == null) {
 			this.coords = new int[] {1, 1};
 		} else this.coords = coords; 
+		// add a field for an entity icon, set it to private and set it to a default texture. When creating the subclass, use protected .setIcon(img/url.jpg) to set proper icon
 	}
 
 	public int getHp() {
