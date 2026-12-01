@@ -6,11 +6,8 @@ import edu.princeton.cs.algs4.ST;
  * 
  * @author Alex Tra + Morgan Fidler
  */
-public class Player extends PlayerCharacter {
-	
-	//private int[] inventory = new int[4];
+public class Player extends Entity {
 	protected ST<Interactables, Integer> inventory = new ST<>();
-	
 	private int maxHP;
 	
 	/*
@@ -23,7 +20,7 @@ public class Player extends PlayerCharacter {
 	*/
 	public Player(int hp, int stamina, int dmg, int[] coords) {
 		super(hp, stamina, dmg, coords);
-		
+		this.isVisible = true;
 		maxHP = hp;
 		
 		// Sets player inventory to be empty upon creation

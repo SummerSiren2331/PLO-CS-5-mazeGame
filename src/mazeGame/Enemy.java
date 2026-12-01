@@ -4,7 +4,7 @@ package mazeGame;
  * TODO
  * @author Alex Tra
  */
-public class Enemy extends PlayerCharacter {
+public class Enemy extends Entity {
 	
 	private Path enemyPath = new Path();
 

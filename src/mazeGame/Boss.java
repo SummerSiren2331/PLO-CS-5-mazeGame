@@ -6,7 +6,7 @@ import edu.princeton.cs.algs4.StdRandom;
  * TODO
  * @author Alex Tra
  */
-public class Boss extends PlayerCharacter {
+public class Boss extends Entity {
 	
 	public Boss(int hp, int stamina, int dmg, int[] coords) {
 		super(hp, stamina, dmg, coords);

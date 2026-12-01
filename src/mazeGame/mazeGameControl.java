@@ -1,30 +1,25 @@
 package mazeGame;
 
-import java.awt.Color;
+//import java.awt.Color;
 
 /**
  * This class contains all the helper methods used by the app/GUI. For now, leave everything public
  * @author Morgan Fidler, Alex Tra
  */
 public class mazeGameControl {
-	// TODO: First, plan how to control character movement
-	// USE KEYLISTENER FROM SWING??
-	// POTENTIALLY.
 	//private static  oldIcon;
-	private static Path playerPath = new Path();
 	
-	// Returns color based on enum (or is there a better way to do this?)
+	/* Returns color based on enum (or is there a better way to do this?)
 	public Color setColor(Palette p) {
 		return new Color(255, 255, 255);
 	}
+	*/
 	
 	// Uses the spell scroll item
 	protected static void spellScrollSolve(Maze maze) {
-		int[] currentPlayerCoords = playerPath.path.peek();
+		int[] currentPlayerCoords = mazeGameApp.playerPath.path.peek();
 		new Thread(() -> maze.solve(currentPlayerCoords, new int[] {maze.getCols() / 2, maze.getRows() / 2})).start();
 
-		// TODO: decrease item count in inventory & check eligibility
-		
 		// FUNCTIONALITY CAN BE FOUND IN PLAYER CLASS
 		// (Player object).useInteractable(Interactables.SPELLSCROLL);
 	}
@@ -32,116 +27,132 @@ public class mazeGameControl {
 	/*
 	 * Moves the enemies and redraws the frame each turn
 	 */
-	public static void makeTurn(double[] recievedCoords) { // check also: passOnCoords
+	public static void makeTurn(Entity entity) { 
 		// TODO move all enemies closer to the player, doesn't have to always be the best path either. Let them be dumb.
 		// This method is called AFTER the player makes their movements, and BEFORE the repaint
 		// Use depth-first-search from current position to player's position?
 		// Gives it path to player, but acts "dumb" by checking every possible path before "reaching" the player
 		// i.e. it's slow? Also, we'd need to use an algorithm to find that path, because we only track them from the enemies starting positions.
 		
-		int height = (int) Math.round(500.0 / (mazeGameApp.maze.getRows() * 32.0)); // TODO: fix scaling issues
-        int width = (int) Math.round(500.0 / (mazeGameApp.maze.getCols() * 32.0));
+		
+	}
+
+	/*
+	 * 
+	 */
+	protected static void renderTurn() {
+		int height = ((int) Math.round(500.0 / (mazeGameApp.maze.getRows() * 32.0))); // I have no idea why 32 specifically gives us perfect scaling
+        int width = ((int) Math.round(500.0 / (mazeGameApp.maze.getCols() * 32.0))); // TODO: scaling broke again. Too large with small maze and too small with large maze
+        // For this, the perfect maze size is 20.
         
 		// System.out.println(", Enemies have moved"); // DEBUG
 		StdDrawEmbedded.restoreBackground(); // Restores the baked background image
-		StdDrawEmbedded.picture(recievedCoords[0], recievedCoords[1], "src/srcUtil/test-delete.png", height, width);
+		
+		// For each entity, if it's not an Interactable, draw it's icon at its coordinates
+		for (Entity entity : mazeGameApp.entityQ) {
+			if (!(entity instanceof Interactable)) {
+				int[] eArr = new int[] {entity.coords[0], entity.coords[1]};
+				StdDrawEmbedded.picture(eArr[0] + 0.5, eArr[1] + 0.5, entity.iconURL, height, width); // +0.5 for centering
+			} 
+			else if (entity instanceof Interactable) {
+				Interactable interact = (Interactable) entity; // Cast to use the subclass-specific getter
+				if (!(interact.getRand() == 4)) { // Interactables use the index of their corresponding enum class to determine their type, 4 == trap
+					int[] eArr = new int[] {entity.coords[0], entity.coords[1]};
+					StdDrawEmbedded.picture(eArr[0], eArr[1], entity.iconURL, height, width);
+				}
+			}
+		}
+		
 		StdDrawEmbedded.show();
 		
-		// DEBUG
+		// DEBUG no icon
 		// StdDrawEmbedded.circle(px + 0.5, py + 1.5, 0.5);
 		// StdDrawEmbedded.show();
 	}
 	
 	/*
 	 * This method checks if movement in one of four pre-specified cardinal directions is allowed. 
-	 * It will then perform the move logic.
-	 * Then it will pass on the coordinates to the makeTurn method, which redraws the whole canvas and calls for movement on all enemies.
+	 * It will then perform the move logic on the provided Entity.
+	 * Then it will add to the entity's path
+	 * Will not update rendering- a separate call is required (renderTurn())
 	 */
-	public static void moveUp(PlayerCharacter pc) {
-		int px = pc.coords[0];
-		int py = pc.coords[1];
+	public static void moveUp(Entity e) {
+		int px = e.coords[0];
+		int py = e.coords[1];
 		boolean[][] boolArr = mazeGameApp.maze.north;
 		boolean hasWall = boolArr[px][py]; // Does this coordinate have a wall to the north?
 		
 		if (!hasWall) { // If no wall, allow movement
-			pc.coords[1] += 1;		py +=1; // Increments the local counter too
-			System.out.println(", Movement allowed"); // DEBUG
-			double[] passOnCoords = new double[] {px + 0.5, py + 0.5}; // centering the coordinates
-			makeTurn(passOnCoords); // check also: recievedCoords
+			e.coords[1] += 1;
+			if (e instanceof Player) {
+				mazeGameApp.playerPath.addToPath(e.coords); // Add this coordinate to the path object for the instance of Player
+			}
+			// System.out.println(", Movement allowed"); // DEBUG
 		}
-		
-		playerPath.addToPath(pc.coords); // Add this coordinate to the path object for the instance of PC
 	}
-
-	public static void moveDown(PlayerCharacter pc) {
-		int px = pc.coords[0];
-		int py = pc.coords[1];
+	public static void moveDown(Entity e) {
+		int px = e.coords[0];
+		int py = e.coords[1];
 		boolean[][] boolArr = mazeGameApp.maze.south;
-		boolean hasWall = boolArr[px][py]; // Does this coordinate have a wall to the north?
-		if (!hasWall) { // If no wall, allow movement
-			pc.coords[1] -= 1;		py +=1; // Increments the local counter too
-			System.out.println(", Movement allowed"); // DEBUG
-			double[] passOnCoords = new double[] {px + 0.5, py + 0.5}; // centering the coordinates
-			makeTurn(passOnCoords); // check also: recievedCoords
+		boolean hasWall = boolArr[px][py];
+		
+		if (!hasWall) {
+			e.coords[1] -= 1;		py -=1;
+			if (e instanceof Player) {
+				mazeGameApp.playerPath.addToPath(e.coords); // Add this coordinate to the path object for the instance of Player
+			}
+			// System.out.println(", Movement allowed"); // DEBUG
 		}
-		playerPath.addToPath(pc.coords);
 	}
-	public static void moveLeft(PlayerCharacter pc) {
-		int px = pc.coords[0];
-		int py = pc.coords[1];
+	public static void moveLeft(Entity e) {
+		int px = e.coords[0];
+		int py = e.coords[1];
 		boolean[][] boolArr = mazeGameApp.maze.west;
-		boolean hasWall = boolArr[px][py]; // Does this coordinate have a wall to the north?
-		if (!hasWall) { // If no wall, allow movement
-			pc.coords[0] -= 1;
-			System.out.println(", Movement allowed");
-			makeTurn();
-
-			StdDrawEmbedded.circle(px - 0.5, py + 0.5, 0.5);
-			StdDrawEmbedded.show();
-			//repaint
-			// TODO Movement logic: update coords of character then repaint. try to avoid unnecessary repainting
+		boolean hasWall = boolArr[px][py];
+		
+		if (!hasWall) {
+			e.coords[0] -= 1;		px -=1;
+			if (e instanceof Player) {
+				mazeGameApp.playerPath.addToPath(e.coords); // Add this coordinate to the path object for the instance of Player
+			}
+			// System.out.println(", Movement allowed"); // DEBUG
 		}
-		playerPath.addToPath(pc.coords);
 	}
-	public static void moveRight(PlayerCharacter pc) {
-		int px = pc.coords[0];
-		int py = pc.coords[1];
+	public static void moveRight(Entity e) {
+		int px = e.coords[0];
+		int py = e.coords[1];
 		boolean[][] boolArr = mazeGameApp.maze.east;
-		boolean hasWall = boolArr[px][py]; // Does this coordinate have a wall to the north?
-		if (!hasWall) { // If no wall, allow movement
-			pc.coords[0] += 1;
-			System.out.println(", Movement allowed");
-			makeTurn();
+		boolean hasWall = boolArr[px][py];
 
-			StdDrawEmbedded.circle(px + 1.5, py + 0.5, 0.5);
-			StdDrawEmbedded.show();
-			//repaint
-			// TODO Movement logic: update coords of character then repaint. try to avoid unnecessary repainting
+		if (!hasWall) {
+			e.coords[0] += 1;		px +=1;
+			if (e instanceof Player) {
+				mazeGameApp.playerPath.addToPath(e.coords); // Add this coordinate to the path object for the instance of Player
+			}
+			// System.out.println(", Movement allowed"); // DEBUG
 		}
-		playerPath.addToPath(pc.coords);
 	}
-	*/
 	
 	/*
 	 * Performs the logic to pick up an Interactable, add it to inventory, then returns what was picked up
 	 */
-	public static Interactables pickUpInteractable(Player pc) {
-		int px = pc.coords[0];
-		int py = pc.coords[1];
+	public static Interactables pickUpInteractable(Player e) {
+		int px = e.coords[0];
+		int py = e.coords[1];
 		// 
 		Interactables item = mazeGameApp.nodeMap[px][py].containsInteractable(px, py, mazeGameApp.nodeMap);
-		pc.inventory.put(item, pc.inventory.get(item) + 1);
+		e.inventory.put(item, e.inventory.get(item) + 1);
 		
 		// might be better placed elsewhere
-		if (pc.inventory.get(Interactables.SWORD) > 0) pc.setCanAtk(true);
-		else pc.setCanAtk(false);
+		if (e.inventory.get(Interactables.SWORD) > 0) e.setCanAtk(true);
+		else e.setCanAtk(false);
 		
 		return item;
 	}
 	
-	public void useInteractable(Player pc, Interactables item) {
+	public void useInteractable(Player e, Interactables item) {
         // Checks if any are in the inventory
-        if (pc.inventory.get(item) == 0) {
+        if (e.inventory.get(item) == 0) {
             System.out.println(String.format("Can't use item [ %s ]. None in inventory.", item));
         }
 
@@ -151,20 +162,16 @@ public class mazeGameControl {
         }
         
         if (item == Interactables.POTION) {
-            pc.setHp(pc.getHp() + 20); // make it so it does not go over max
+            e.setHp(e.getHp() + 20); // make it so it does not go over max
 
-            if (pc.getHp() > pc.getMaxHP()) {
-                pc.setHp(pc.getMaxHP());
+            if (e.getHp() > e.getMaxHP()) {
+                e.setHp(e.getMaxHP());
             }
         }
 
         if (item == Interactables.SPELLSCROLL) {
-<<<<<<< HEAD
-            //mazeGameApp.maze.solve(new int[] {mazeGameApp.cols / 2, mazeGameApp.rows / 2});
-=======
-            mazeGameApp.maze.solve(pc.coords, new int[] {mazeGameApp.cols / 2, mazeGameApp.rows / 2});
->>>>>>> 6c85f8839a176bba00d95062da4ba7e75da756df
-            //mazeGameApp.maze.solve();
+            Maze maze = mazeGameApp.maze; // Berevity's sake
+            maze.solve(e.coords, new int[] {maze.getCols() / 2, maze.getRows() / 2});
         }
 
         if (item == Interactables.HELMET) {
@@ -173,9 +180,10 @@ public class mazeGameControl {
         }
 
         if (item == Interactables.TRAP) {
-
+        	// Never rendered until triggered. Because Interactables are considered es, we can choose whether to render them using the isVisible field
+        	// 
         }
 
-        if (item == Interactables.POTION || item == Interactables.SPELLSCROLL) pc.inventory.put(item, pc.inventory.get(item) - 1);
+        if (item == Interactables.POTION || item == Interactables.SPELLSCROLL) e.inventory.put(item, e.inventory.get(item) - 1);
     }
 }

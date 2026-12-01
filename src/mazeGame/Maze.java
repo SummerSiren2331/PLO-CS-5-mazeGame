@@ -182,10 +182,9 @@ public class Maze {
 
     // draw the maze
     public void draw() {
-        int targetCol = cols / 2;
-        int targetRow = rows / 2;
+        // Drawing the circle on the top-right now (greatest indices)
         StdDrawEmbedded.setPenColor(StdDrawEmbedded.RED);
-        StdDrawEmbedded.filledCircle(targetCol + 0.5, targetRow + 0.5, 0.375);
+        StdDrawEmbedded.filledCircle(cols + 0.5, rows + 0.5, 0.375);
         StdDrawEmbedded.filledCircle(1.5, 1.5, 0.375);
 
         StdDrawEmbedded.setPenColor(StdDrawEmbedded.BLACK);

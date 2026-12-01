@@ -5,22 +5,20 @@ import javax.swing.JFrame;
 import javax.swing.JPanel;
 import javax.swing.KeyStroke;
 import javax.swing.border.EmptyBorder;
+import edu.princeton.cs.algs4.Queue;
 import java.awt.BorderLayout;
 import java.awt.GridLayout;
-
 import javax.swing.AbstractAction;
 import javax.swing.ActionMap;
 import javax.swing.InputMap;
 import javax.swing.JCheckBox;
 import javax.swing.JComponent;
-
 import java.awt.FlowLayout;
 import javax.swing.SwingConstants;
 import java.awt.Font;
 import java.awt.Dimension;
 import java.awt.event.ActionEvent;
 import java.awt.event.KeyEvent;
-
 import javax.swing.JLabel;
 import javax.swing.JButton;
 
@@ -37,8 +35,8 @@ public class mazeGameApp extends JFrame {
 	protected static JPanel mazeGame;
 	protected static JPanel mazePanel;
 	
-	protected static int cols = 15;
-	protected static int rows = 15;
+	protected static int cols = 20;
+	protected static int rows = 20;
 	
 	protected static JLabel lblRecordTimer = new JLabel("recordTime");
 	protected int recordTime = 0; // update only if current time is LESS THAN record OR if record = 0.
@@ -48,6 +46,8 @@ public class mazeGameApp extends JFrame {
 	protected static Maze maze;
 	protected static Node[][] nodeMap;
 	protected static Player player = new Player(100, 100, 5, null);
+	protected static Path playerPath = new Path();
+	public static Queue<Entity> entityQ = new Queue<>();
 	
 	protected static long start;
 
@@ -84,7 +84,7 @@ public class mazeGameApp extends JFrame {
 		setContentPane(mazeGame);
 		mazeGame.setFocusable(true);
 
-		mapControls();
+		mapControls(); // TODO: Create a settings file
 		
 		// create all the panels and such
 		JPanel settingsPanel = new JPanel();
@@ -188,31 +188,31 @@ public class mazeGameApp extends JFrame {
 		    public void actionPerformed(ActionEvent e) {
 		    	System.out.println("KEY DETECTED");
 		    	mazeGameControl.moveUp(player);
-		    	maze.draw();
+		    	mazeGameControl.renderTurn();
 		    }
 		});
 		actionMap.put("moveDown", new AbstractAction() {
 		    @Override
 		    public void actionPerformed(ActionEvent e) {
-		        //mazeGameControl.moveDown(player);
+		        mazeGameControl.moveDown(player);
 		        System.out.println("KEY DETECTED");
-		        maze.draw();
+		        mazeGameControl.renderTurn();
 		    }
 		});
 		actionMap.put("moveLeft", new AbstractAction() {
 		    @Override
 		    public void actionPerformed(ActionEvent e) {
-		        //mazeGameControl.moveLeft(player);
+		        mazeGameControl.moveLeft(player);
 		        System.out.println("KEY DETECTED");
-		        maze.draw();
+		        mazeGameControl.renderTurn();
 		    }
 		});
 		actionMap.put("moveRight", new AbstractAction() {
 		    @Override
 		    public void actionPerformed(ActionEvent e) {
-		        //mazeGameControl.moveRight(player);
+		        mazeGameControl.moveRight(player);
 		        System.out.println("KEY DETECTED");
-		        maze.draw();
+		        mazeGameControl.renderTurn();
 		    }
 		});
 	}
@@ -221,23 +221,51 @@ public class mazeGameApp extends JFrame {
 	 * Initializes a maze game
 	 */
 	private void initMaze() {
+		// Initialize entity tracking
+		entityQ = new Queue<Entity>();
+	    player = new Player(100, 100, 5, null);
+	    entityQ.enqueue(player);
+		playerPath = new Path();
+		
+		// Initialize maze layout
 	    nodeMap = new Node[cols][rows];
 	    for (int i = 0; i < cols; i++) {
 	    	for (int j = 0; j < rows; j++) {
 	    		nodeMap[i][j] = new Node(null, null, i, j);
+	    		
+	    		// Check contents and if present, add them to the entity queue
+	    		checkContents(i, j);
 	    	}
 	    }
 	    maze = new Maze(cols, rows, nodeMap);
-
+	    
+	    // Embed the maze panel
 	    mazePanel.add(StdDrawEmbedded.getDrawPanel(), BorderLayout.CENTER);
 	    mazePanel.revalidate();
 	    mazePanel.repaint();
 	    
+	    // Draw the maze
 	    StdDrawEmbedded.enableDoubleBuffering();
 	    maze.draw();
 	    StdDrawEmbedded.saveBackground();
 	    StdDrawEmbedded.show();
+	    mazeGameControl.renderTurn();
 	    // mazeGameControl.spellScrollSolve(maze); // Remove before shipping, use only to use the scroll
+	}
+
+	/*
+	 * Checks the contents of a node and adds them to the queue of entities
+	 */
+	private void checkContents(int i, int j) {
+		if (nodeMap[i][j].contents == null) return;
+		
+		Queue<Entity> tempEQ = new Queue<>();
+		for (Entity e : nodeMap[i][j].contents) {
+			tempEQ.enqueue(e);
+		}
+		while (tempEQ != null) {
+			entityQ.enqueue(tempEQ.dequeue());
+		}
 	}
 
 	
