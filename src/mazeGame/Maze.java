@@ -170,14 +170,14 @@ public class Maze {
     }
 
     // solve the maze starting from the start state
-    public void solve(int[] targetCoords) {
+    public void solve(int[] currentCoords, int[] targetCoords) {
         for (int col = 1; col <= cols; col++)
             for (int row = 1; row <= rows; row++)
                 visited[col][row] = false;
         isDone = false;
         
         // Finds path from player start position
-        solve(1, 1, targetCoords);
+        solve(currentCoords[0], currentCoords[1], targetCoords);
     }
 
     // draw the maze

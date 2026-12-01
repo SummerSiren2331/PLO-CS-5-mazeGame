@@ -16,6 +16,6 @@ public class Enemy extends PlayerCharacter {
 	}
 	
 	public void findPathToPlayer(Maze maze, Player player) {
-		
+		maze.solve(coords, player.coords);
 	}
 }

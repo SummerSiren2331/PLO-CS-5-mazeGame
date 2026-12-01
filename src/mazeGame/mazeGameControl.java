@@ -2,6 +2,8 @@ package mazeGame;
 
 import java.awt.Color;
 
+import edu.princeton.cs.algs4.StdDraw;
+
 /**
  * This class contains all the helper methods used by the app/GUI. For now, leave everything public
  * @author Morgan Fidler, Alex Tra
@@ -20,8 +22,7 @@ public class mazeGameControl {
 	
 	// Uses the spell scroll item
 	protected static void spellScrollSolve(Maze maze) {
-		int[] tempArr = new int[] {mazeGameApp.cols / 2, mazeGameApp.rows / 2};
-		new Thread(() -> maze.solve(tempArr)).start();
+		new Thread(() -> maze.solve()).start();
 		// TODO: decrease item count in inventory & check eligibility
 		
 		// FUNCTIONALITY CAN BE FOUND IN PLAYER CLASS
@@ -43,13 +44,11 @@ public class mazeGameControl {
 		int py = pc.coords[1];
 		boolean[][] boolArr = mazeGameApp.maze.north;
 		boolean hasWall = boolArr[px][py]; // Does this coordinate have a wall to the north?
-		
 		if (!hasWall) { // If no wall, allow movement
 			pc.coords[1] += 1;
 			// System.out.println(", Movement allowed"); // DEBUG
-			int height = 500 / 1;
-	        int width = (int) Math.round(1.0 * height * mazeGameApp.cols / mazeGameApp.rows);
-	        StdDrawEmbedded.picture(px, py, "src/srcUtil/test-delete.png", height, width);
+			
+			StdDrawEmbedded.picture(px, py, "src/srcUtil/test-delete.png");
 			//StdDrawEmbedded.picture(px, py, null, py, px, py), py, null)
 			// create new object using player icon
 			// draw player icon object
@@ -58,13 +57,13 @@ public class mazeGameControl {
 			
 			makeTurn();
 			
-			// StdDrawEmbedded.circle(px + 0.5, py + 1.5, 0.5);
-			// StdDrawEmbedded.show();
+			StdDrawEmbedded.circle(px + 0.5, py + 1.5, 0.5);
+			StdDrawEmbedded.show();
+			// TODO Movement logic: update coords of character then repaint. try to avoid unnecessary repainting
 		}
 		
-		playerPath.addToPath(pc.coords); // Add this coordinate to the path object for the instance of PC
+		playerPath.addToPath(pc.coords);
 	}
-	/*
 	public static void moveDown(PlayerCharacter pc) {
 		int px = pc.coords[0];
 		int py = pc.coords[1];
@@ -116,7 +115,6 @@ public class mazeGameControl {
 		}
 		playerPath.addToPath(pc.coords);
 	}
-	*/
 	
 	/*
 	 * Performs the logic to pick up an Interactable, add it to inventory, then returns what was picked up
@@ -155,7 +153,7 @@ public class mazeGameControl {
         }
 
         if (item == Interactables.SPELLSCROLL) {
-            mazeGameApp.maze.solve(new int[] {mazeGameApp.cols / 2, mazeGameApp.rows / 2});
+            mazeGameApp.maze.solve();
         }
 
         if (item == Interactables.HELMET) {
