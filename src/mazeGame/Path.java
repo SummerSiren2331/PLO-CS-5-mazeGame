@@ -16,6 +16,10 @@ public class Path {
 	int currentCol;
 	
 	public void addToPath(int[] coords) {
-		path.push(coords);
+		currentCol = coords[0];
+		currentRow = coords[1];
+		int[] currentPlayerCoords = {currentCol, currentRow};
+		
+		path.push(currentPlayerCoords);
 	}
 }
