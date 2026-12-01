@@ -30,6 +30,8 @@ public class mazeGameControl {
 	public static void makeTurn() {
 		// TODO move all enemies closer to the player, doesn't have to always be the best path either. Let them be dumb.
 		// This method is called AFTER the player makes their movements, and BEFORE the repaint
+		// Use depth-first-search from current position to player's position?
+		// Gives it path to player, but acts "dumb" by checking every possible path before "reaching" the player
 		mazeGameApp.lblCurrentTimer.setText(Integer.toString(mazeGameApp.player.coords[0]));
 		System.out.println(", Enemies have moved");
 	}
