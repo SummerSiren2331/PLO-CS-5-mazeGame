@@ -20,6 +20,7 @@ import java.awt.Font;
 import java.awt.Dimension;
 import java.awt.event.ActionEvent;
 import java.awt.event.KeyEvent;
+
 import javax.swing.JLabel;
 import javax.swing.JButton;
 
@@ -36,8 +37,8 @@ public class mazeGameApp extends JFrame {
 	protected static JPanel mazeGame;
 	protected static JPanel mazePanel;
 	
-	protected static int cols = 50;
-	protected static int rows = 50;
+	protected static int cols = 15;
+	protected static int rows = 15;
 	
 	protected static JLabel lblRecordTimer = new JLabel("recordTime");
 	protected int recordTime = 0; // update only if current time is LESS THAN record OR if record = 0.
@@ -231,9 +232,11 @@ public class mazeGameApp extends JFrame {
 	    mazePanel.add(StdDrawEmbedded.getDrawPanel(), BorderLayout.CENTER);
 	    mazePanel.revalidate();
 	    mazePanel.repaint();
+	    
 	    StdDrawEmbedded.enableDoubleBuffering();
-
 	    maze.draw();
+	    StdDrawEmbedded.saveBackground();
+	    StdDrawEmbedded.show();
 	    // mazeGameControl.spellScrollSolve(maze); // Remove before shipping, use only to use the scroll
 	}
 

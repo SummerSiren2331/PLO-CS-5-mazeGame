@@ -29,16 +29,34 @@ public class mazeGameControl {
 		// (Player object).useInteractable(Interactables.SPELLSCROLL);
 	}
 	
-	public static void makeTurn() {
+	/*
+	 * Moves the enemies and redraws the frame each turn
+	 */
+	public static void makeTurn(double[] recievedCoords) { // check also: passOnCoords
 		// TODO move all enemies closer to the player, doesn't have to always be the best path either. Let them be dumb.
 		// This method is called AFTER the player makes their movements, and BEFORE the repaint
 		// Use depth-first-search from current position to player's position?
 		// Gives it path to player, but acts "dumb" by checking every possible path before "reaching" the player
-		mazeGameApp.lblCurrentTimer.setText(Integer.toString(mazeGameApp.player.coords[0]));
-		System.out.println(", Enemies have moved");
+		// i.e. it's slow? Also, we'd need to use an algorithm to find that path, because we only track them from the enemies starting positions.
+		
+		int height = (int) Math.round(500.0 / (mazeGameApp.maze.getRows() * 32.0)); // TODO: fix scaling issues
+        int width = (int) Math.round(500.0 / (mazeGameApp.maze.getCols() * 32.0));
+        
+		// System.out.println(", Enemies have moved"); // DEBUG
+		StdDrawEmbedded.restoreBackground(); // Restores the baked background image
+		StdDrawEmbedded.picture(recievedCoords[0], recievedCoords[1], "src/srcUtil/test-delete.png", height, width);
+		StdDrawEmbedded.show();
+		
+		// DEBUG
+		// StdDrawEmbedded.circle(px + 0.5, py + 1.5, 0.5);
+		// StdDrawEmbedded.show();
 	}
 	
-	// TODO All movement methods: Make it so it moves an actual rendered object instead of drawing a circle. Run on a different thread.
+	/*
+	 * This method checks if movement in one of four pre-specified cardinal directions is allowed. 
+	 * It will then perform the move logic.
+	 * Then it will pass on the coordinates to the makeTurn method, which redraws the whole canvas and calls for movement on all enemies.
+	 */
 	public static void moveUp(PlayerCharacter pc) {
 		int px = pc.coords[0];
 		int py = pc.coords[1];
@@ -46,40 +64,25 @@ public class mazeGameControl {
 		boolean hasWall = boolArr[px][py]; // Does this coordinate have a wall to the north?
 		
 		if (!hasWall) { // If no wall, allow movement
-			pc.coords[1] += 1;
-			// System.out.println(", Movement allowed"); // DEBUG
-			int height = 500 / 1;
-	        int width = (int) Math.round(1.0 * height * mazeGameApp.cols / mazeGameApp.rows);
-	        StdDrawEmbedded.picture(px, py, "src/srcUtil/test-delete.png", height, width);
-			//StdDrawEmbedded.picture(px, py, null, py, px, py), py, null)
-			// create new object using player icon
-			// draw player icon object
-			// set old player object to invisible (or trash)
-			// set old player object pointer to current player object pointer
-			
-			makeTurn();
-			
-			// StdDrawEmbedded.circle(px + 0.5, py + 1.5, 0.5);
-			// StdDrawEmbedded.show();
+			pc.coords[1] += 1;		py +=1; // Increments the local counter too
+			System.out.println(", Movement allowed"); // DEBUG
+			double[] passOnCoords = new double[] {px + 0.5, py + 0.5}; // centering the coordinates
+			makeTurn(passOnCoords); // check also: recievedCoords
 		}
 		
 		playerPath.addToPath(pc.coords); // Add this coordinate to the path object for the instance of PC
 	}
-	/*
+
 	public static void moveDown(PlayerCharacter pc) {
 		int px = pc.coords[0];
 		int py = pc.coords[1];
 		boolean[][] boolArr = mazeGameApp.maze.south;
 		boolean hasWall = boolArr[px][py]; // Does this coordinate have a wall to the north?
 		if (!hasWall) { // If no wall, allow movement
-			pc.coords[1] -= 1;
-			System.out.println(", Movement allowed");
-			makeTurn();
-
-			StdDrawEmbedded.circle(px + 0.5, py - 0.5, 0.5);
-			StdDrawEmbedded.show();
-			//repaint
-			// TODO Movement logic: update coords of character then repaint. try to avoid unnecessary repainting
+			pc.coords[1] -= 1;		py +=1; // Increments the local counter too
+			System.out.println(", Movement allowed"); // DEBUG
+			double[] passOnCoords = new double[] {px + 0.5, py + 0.5}; // centering the coordinates
+			makeTurn(passOnCoords); // check also: recievedCoords
 		}
 		playerPath.addToPath(pc.coords);
 	}
@@ -156,7 +159,7 @@ public class mazeGameControl {
         }
 
         if (item == Interactables.SPELLSCROLL) {
-            mazeGameApp.maze.solve(new int[] {mazeGameApp.cols / 2, mazeGameApp.rows / 2});
+            //mazeGameApp.maze.solve(new int[] {mazeGameApp.cols / 2, mazeGameApp.rows / 2});
             //mazeGameApp.maze.solve();
         }
 

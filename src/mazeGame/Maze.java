@@ -197,8 +197,6 @@ public class Maze {
                 if (east[col][row]) StdDrawEmbedded.line(col + 1, row, col + 1, row + 1);
             }
         }
-        StdDrawEmbedded.show();
-        //StdDrawEmbedded.pause(1000);
     }
 
 	public int getCols() {

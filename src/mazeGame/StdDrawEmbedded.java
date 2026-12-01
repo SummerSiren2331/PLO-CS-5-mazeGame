@@ -738,6 +738,10 @@ public final class StdDrawEmbedded implements ActionListener, MouseListener, Mou
         initCanvas();
         initGUI();
     }
+    
+    // create a 3rd background layer to keep permanent renders using O(1) time
+    private static BufferedImage backgroundImage;
+	private static Graphics2D background;
 
     /**
      * Makes the drawing window visible or invisible.
@@ -789,13 +793,17 @@ public final class StdDrawEmbedded implements ActionListener, MouseListener, Mou
         // dispose of old Graphics2D objects
         if (offscreen != null) offscreen.dispose();
         if (onscreen  != null) onscreen.dispose();
+        if (background != null) background.dispose();
 
         // BufferedImage stuff
         offscreenImage = new BufferedImage(width, height, BufferedImage.TYPE_INT_ARGB);
         onscreenImage  = new BufferedImage(width, height, BufferedImage.TYPE_INT_ARGB);
+        backgroundImage = new BufferedImage(width, height, BufferedImage.TYPE_INT_ARGB);
+    	
         offscreen = offscreenImage.createGraphics();
         onscreen  = onscreenImage.createGraphics();
-        // Morgan Fidler. Removed scale modification
+        background = backgroundImage.createGraphics();
+        // Morgan Fidler. Removed scale modification and added a 3rd layer for permanent rendering while allowing for redrawing.
 
         // initialize drawing window
         offscreen.setBackground(DEFAULT_BACKGROUND_COLOR);
@@ -809,7 +817,24 @@ public final class StdDrawEmbedded implements ActionListener, MouseListener, Mou
         // add antialiasing and other rendering hints
         applyRenderingHints();
     }
+    
+    /*
+     * Saves the current offscreenImage buffer to the background.
+     * Best used upon initialization to capture a drawing output to the offscreen.
+     * -Morgan Fidler
+     */
+    public static void saveBackground() {
+        background.drawImage(offscreenImage, 0, 0, null);
+    }
 
+    /*
+     * Restores the pre-baked background buffer to the offscreen buffer using O(1) time
+     * -Morgan Fidler
+     */
+    public static void restoreBackground() {
+        if (defer) offscreen.drawImage(backgroundImage, 0, 0, null);
+        else onscreen.drawImage(backgroundImage, 0, 0, null);
+    }
 
     /**
      * Returns rendering hints that favor high-quality drawing.
