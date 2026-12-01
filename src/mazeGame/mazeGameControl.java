@@ -38,7 +38,7 @@ public class mazeGameControl {
 	}
 
 	/*
-	 * 
+	 * Draws all entity icons at their current coordinates
 	 */
 	protected static void renderTurn() {
 		int height = ((int) Math.round(500.0 / (mazeGameApp.maze.getRows() * 32.0))); // I have no idea why 32 specifically gives us perfect scaling
@@ -50,10 +50,12 @@ public class mazeGameControl {
 		
 		// For each entity, if it's not an Interactable, draw it's icon at its coordinates
 		for (Entity entity : mazeGameApp.entityQ) {
+			
 			if (!(entity instanceof Interactable)) {
 				int[] eArr = new int[] {entity.coords[0], entity.coords[1]};
 				StdDrawEmbedded.picture(eArr[0] + 0.5, eArr[1] + 0.5, entity.iconURL, height, width); // +0.5 for centering
 			} 
+			
 			else if (entity instanceof Interactable) {
 				Interactable interact = (Interactable) entity; // Cast to use the subclass-specific getter
 				if (!(interact.getRand() == 4)) { // Interactables use the index of their corresponding enum class to determine their type, 4 == trap
@@ -62,9 +64,7 @@ public class mazeGameControl {
 				}
 			}
 		}
-		
 		StdDrawEmbedded.show();
-		
 		// DEBUG no icon
 		// StdDrawEmbedded.circle(px + 0.5, py + 1.5, 0.5);
 		// StdDrawEmbedded.show();

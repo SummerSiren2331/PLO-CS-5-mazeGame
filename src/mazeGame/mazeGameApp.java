@@ -186,7 +186,7 @@ public class mazeGameApp extends JFrame {
 		actionMap.put("moveUp", new AbstractAction() {
 		    @Override
 		    public void actionPerformed(ActionEvent e) {
-		    	System.out.println("KEY DETECTED");
+		    	// System.out.println("W KEY DETECTED");
 		    	mazeGameControl.moveUp(player);
 		    	mazeGameControl.renderTurn();
 		    }
@@ -194,16 +194,16 @@ public class mazeGameApp extends JFrame {
 		actionMap.put("moveDown", new AbstractAction() {
 		    @Override
 		    public void actionPerformed(ActionEvent e) {
+		    	// System.out.println("S KEY DETECTED");
 		        mazeGameControl.moveDown(player);
-		        System.out.println("KEY DETECTED");
 		        mazeGameControl.renderTurn();
 		    }
 		});
 		actionMap.put("moveLeft", new AbstractAction() {
 		    @Override
 		    public void actionPerformed(ActionEvent e) {
+		    	// System.out.println("A KEY DETECTED");
 		        mazeGameControl.moveLeft(player);
-		        System.out.println("KEY DETECTED");
 		        mazeGameControl.renderTurn();
 		    }
 		});
@@ -211,7 +211,7 @@ public class mazeGameApp extends JFrame {
 		    @Override
 		    public void actionPerformed(ActionEvent e) {
 		        mazeGameControl.moveRight(player);
-		        System.out.println("KEY DETECTED");
+		        // System.out.println("D KEY DETECTED");
 		        mazeGameControl.renderTurn();
 		    }
 		});
