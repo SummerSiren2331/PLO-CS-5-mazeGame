@@ -36,8 +36,8 @@ public class mazeGameApp extends JFrame {
 	protected static JPanel mazeGame;
 	protected static JPanel mazePanel;
 	
-	protected static int cols = 20;
-	protected static int rows = 20;
+	protected static int cols = 50;
+	protected static int rows = 50;
 	
 	protected static JLabel lblRecordTimer = new JLabel("recordTime");
 	protected int recordTime = 0; // update only if current time is LESS THAN record OR if record = 0.
@@ -193,7 +193,7 @@ public class mazeGameApp extends JFrame {
 		actionMap.put("moveDown", new AbstractAction() {
 		    @Override
 		    public void actionPerformed(ActionEvent e) {
-		        mazeGameControl.moveDown(player);
+		        //mazeGameControl.moveDown(player);
 		        System.out.println("KEY DETECTED");
 		        maze.draw();
 		    }
@@ -201,7 +201,7 @@ public class mazeGameApp extends JFrame {
 		actionMap.put("moveLeft", new AbstractAction() {
 		    @Override
 		    public void actionPerformed(ActionEvent e) {
-		        mazeGameControl.moveLeft(player);
+		        //mazeGameControl.moveLeft(player);
 		        System.out.println("KEY DETECTED");
 		        maze.draw();
 		    }
@@ -209,7 +209,7 @@ public class mazeGameApp extends JFrame {
 		actionMap.put("moveRight", new AbstractAction() {
 		    @Override
 		    public void actionPerformed(ActionEvent e) {
-		        mazeGameControl.moveRight(player);
+		        //mazeGameControl.moveRight(player);
 		        System.out.println("KEY DETECTED");
 		        maze.draw();
 		    }
