@@ -139,7 +139,7 @@ public class Maze {
 
 
     // solve the maze using depth-first search
-    private void solve(int col, int row) {
+    private void solve(int col, int row, int[] targetCoords) {
         if (isDone) return;
         if (col == 0 || row == 0 || col == cols + 1 || row == rows + 1) return;
         if (visited[col][row]) return;
@@ -148,31 +148,36 @@ public class Maze {
         StdDrawEmbedded.setPenColor(StdDrawEmbedded.BLUE);
         StdDrawEmbedded.filledCircle(col + 0.5, row + 0.5, 0.25);
         StdDrawEmbedded.show();
-        StdDrawEmbedded.pause(250);
+        //StdDrawEmbedded.pause(250);
 
         // reached middle
-        if (col == cols / 2 && row == rows / 2) isDone = true;
+        //if (col == cols / 2 && row == rows / 2) isDone = true;
+        
+        // reached target
+        if (col == targetCoords[0] && row == targetCoords[1]) isDone = true;
 
-        if (!north[col][row]) solve(col, row + 1);
-        if (!east[col][row]) solve(col + 1, row);
-        if (!south[col][row]) solve(col, row - 1);
-        if (!west[col][row]) solve(col - 1, row);
+        if (!north[col][row]) solve(col, row + 1, targetCoords);
+        if (!east[col][row]) solve(col + 1, row, targetCoords);
+        if (!south[col][row]) solve(col, row - 1, targetCoords);
+        if (!west[col][row]) solve(col - 1, row, targetCoords);
 
         if (isDone) return;
 
         StdDrawEmbedded.setPenColor(StdDrawEmbedded.GRAY);
         StdDrawEmbedded.filledCircle(col + 0.5, row + 0.5, 0.25);
         StdDrawEmbedded.show();
-        StdDrawEmbedded.pause(250);
+        //StdDrawEmbedded.pause(250);
     }
 
     // solve the maze starting from the start state
-    public void solve() {
+    public void solve(int[] targetCoords) {
         for (int col = 1; col <= cols; col++)
             for (int row = 1; row <= rows; row++)
                 visited[col][row] = false;
         isDone = false;
-        solve(1, 1);
+        
+        // Finds path from player start position
+        solve(1, 1, targetCoords);
     }
 
     // draw the maze
@@ -193,7 +198,7 @@ public class Maze {
             }
         }
         StdDrawEmbedded.show();
-        StdDrawEmbedded.pause(1000);
+        //StdDrawEmbedded.pause(1000);
     }
 
 	public int getCols() {
