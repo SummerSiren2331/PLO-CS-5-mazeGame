@@ -22,7 +22,8 @@ public class mazeGameControl {
 	
 	// Uses the spell scroll item
 	protected static void spellScrollSolve(Maze maze) {
-		new Thread(() -> maze.solve()).start();
+		int[] currentPlayerCoords = playerPath.path.pop();
+		new Thread(() -> maze.solve(currentPlayerCoords, new int[] {maze.getCols() / 2, maze.getRows() / 2})).start();
 		// TODO: decrease item count in inventory & check eligibility
 		
 		// FUNCTIONALITY CAN BE FOUND IN PLAYER CLASS
@@ -153,7 +154,7 @@ public class mazeGameControl {
         }
 
         if (item == Interactables.SPELLSCROLL) {
-            mazeGameApp.maze.solve();
+            //mazeGameApp.maze.solve();
         }
 
         if (item == Interactables.HELMET) {
