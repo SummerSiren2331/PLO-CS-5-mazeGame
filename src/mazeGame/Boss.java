@@ -7,7 +7,7 @@ import edu.princeton.cs.algs4.StdRandom;
  * @author Alex Tra
  */
 public class Boss extends PlayerCharacter {
-
+	
 	public Boss(int hp, int stamina, int dmg, int[] coords) {
 		super(hp, stamina, dmg, coords);
 	}
@@ -24,4 +24,13 @@ public class Boss extends PlayerCharacter {
 		
 		return dmg;
 	}
+	
+	public void defeat() {
+		if (getHp() < 0) {
+			setHp(0);
+			// TODO: LOGIC FOR DELETING BOSS / ENDING GAME
+		}
+	}
+	
+	// TODO: IF IN HARD-MODE, ALLOW THE BOSS TO TRAVERSE THROUGH THE MAZE RANDOMLY
 }

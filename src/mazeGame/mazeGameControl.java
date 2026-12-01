@@ -20,7 +20,7 @@ public class mazeGameControl {
 	
 	// Uses the spell scroll item
 	protected static void spellScrollSolve(Maze maze) {
-		int[] currentPlayerCoords = playerPath.path.pop();
+		int[] currentPlayerCoords = playerPath.path.peek();
 		new Thread(() -> maze.solve(currentPlayerCoords, new int[] {maze.getCols() / 2, maze.getRows() / 2})).start();
 
 		// TODO: decrease item count in inventory & check eligibility
@@ -156,7 +156,7 @@ public class mazeGameControl {
         }
 
         if (item == Interactables.SPELLSCROLL) {
-            mazeGameApp.maze.solve(new int[] {mazeGameApp.cols / 2, mazeGameApp.rows / 2});
+            mazeGameApp.maze.solve(pc.coords, new int[] {mazeGameApp.cols / 2, mazeGameApp.rows / 2});
             //mazeGameApp.maze.solve();
         }
 
