@@ -48,6 +48,11 @@ public class Node {
 				contents.enqueue(new Interactable(new int[] {randomCol, randomRow}));
 			}
 		}
+		
+		// Sets boss coords to be somewhere between close to the center to the edge (avoiding the very top right corner)
+		int bossRandomCol = StdRandom.uniformInt((mazeGameApp.cols / 2) + 1, mazeGameApp.cols - 1);
+		int bossRandomRow = StdRandom.uniformInt((mazeGameApp.rows / 2) + 1, mazeGameApp.rows - 1);
+		contents.enqueue(new Boss(200, 10, 20, new int[] {bossRandomCol, bossRandomRow}));
 	}
 	
 	/*
