@@ -8,6 +8,7 @@ public class Entity {
 	private int hp = 1;
 	private int stamina = 1;
 	private int dmg = 1;
+	private int dmgReduction = 0;
 	protected int[] coords = new int[] {1, 1}; // always COL first, then ROW. Always start at 1,1 as the maze uses a wall of cells for a border
 	protected boolean isVisible;
 	protected String iconURL = "src/srcUtil/default.jpg";
@@ -50,9 +51,13 @@ public class Entity {
 		this.canAtk = canAtk;
 	}
 	
+	public void increaseDmgReduction(int dmgReductionAmt) {
+		this.dmgReduction += dmgReductionAmt;
+	}
+
 	// pass in subclass and get their dmg number?
 	public void takeDmg(int dmg) {
-		hp -= dmg;
+		hp -= (dmg - this.dmgReduction);
 	}
 	
 }

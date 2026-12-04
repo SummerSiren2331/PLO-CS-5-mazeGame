@@ -18,10 +18,14 @@ public class mazeGameControl {
 	// Uses the spell scroll item
 	protected static void spellScrollSolve(Maze maze) {
 		int[] currentPlayerCoords = mazeGameApp.playerPath.path.peek();
-		new Thread(() -> maze.solve(currentPlayerCoords, new int[] {maze.getCols() / 2, maze.getRows() / 2})).start();
+		int[] targetCoords = new int[] {maze.getCols() / 2, maze.getRows() / 2};
+		new Thread(() -> maze.solve(currentPlayerCoords, targetCoords)).start();
 
 		// FUNCTIONALITY CAN BE FOUND IN PLAYER CLASS
 		// (Player object).useInteractable(Interactables.SPELLSCROLL);
+		
+		Path solutionPath = maze.solve(currentPlayerCoords, targetCoords);
+		maze.drawPath(solutionPath);
 	}
 	
 	/*
@@ -34,7 +38,9 @@ public class mazeGameControl {
 		// Gives it path to player, but acts "dumb" by checking every possible path before "reaching" the player
 		// i.e. it's slow? Also, we'd need to use an algorithm to find that path, because we only track them from the enemies starting positions.
 		
-		
+		if (entity instanceof Enemy) {
+			((Enemy) entity).move(mazeGameApp.maze, mazeGameApp.player);
+		}
 	}
 
 	/*
@@ -171,12 +177,15 @@ public class mazeGameControl {
 
         if (item == Interactables.SPELLSCROLL) {
             Maze maze = mazeGameApp.maze; // Berevity's sake
-            maze.solve(e.coords, new int[] {maze.getCols() / 2, maze.getRows() / 2});
+            //maze.solve(e.coords, new int[] {maze.getCols() / 2, maze.getRows() / 2});
+            //maze.drawPath(maze.solve(e.coords, new int[] {maze.getCols() / 2, maze.getRows() / 2}));
+            spellScrollSolve(maze);
         }
 
         if (item == Interactables.HELMET) {
             // SHOULD THIS REMOVE X AMOUNT OF DMG FROM ENEMY IF ONE IS IN INVENTORY???
             // Multiply by 0.5x?
+        	e.increaseDmgReduction(1);
         }
 
         if (item == Interactables.TRAP) {

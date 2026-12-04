@@ -170,14 +170,75 @@ public class Maze {
     }
 
     // solve the maze starting from the start state
-    public void solve(int[] currentCoords, int[] targetCoords) {
+    public Path solve(int[] currentCoords, int[] targetCoords) {
         for (int col = 1; col <= cols; col++)
             for (int row = 1; row <= rows; row++)
                 visited[col][row] = false;
         isDone = false;
         
+        if (currentCoords == null || 
+        	targetCoords == null ||
+        	currentCoords.length < 2 ||
+        	targetCoords.length < 2) {
+        	return null;
+        }
+        
+        boolean[][] selfVisited = new boolean[cols + 2][rows + 2];
+        return findPath(currentCoords[0], currentCoords[1], targetCoords, selfVisited);
         // Finds path from player start position
-        solve(currentCoords[0], currentCoords[1], targetCoords);
+        //solve(currentCoords[0], currentCoords[1], targetCoords);
+    }
+    
+    private Path findPath(int col, int row, int[] targetCoords, boolean[][] visited) {
+    	if (col <= 0 || row <= 0 || col > cols || row > rows) return null;
+    	if (visited[col][row]) return null;
+    	
+    	visited[col][row] = true;
+    	
+    	if (col == targetCoords[0] && row == targetCoords[1]) {
+    		Path found = new Path();
+    		found.addToPath(new int[] {col, row});
+    		return found;
+    	}
+    	
+    	int[][] directions = {
+    			{0, 1}, // North
+    			{1, 0}, // East
+    			{0, -1}, // South
+    			{-1, 0} // West
+    	};
+    	
+    	boolean[] blocked = {
+    			north[col][row],
+    			east[col][row],
+    			south[col][row],
+    			west[col][row]
+    	};
+    	
+    	for (int i = 0; i < 4; i++) {
+    		if (!blocked[i]) {
+    			Path path = findPath(col + directions[i][0], row + directions[i][1], targetCoords, visited);
+    			if (path != null) {
+    				path.addToPath(new int[] {col, row});
+    				return path;
+    			}
+    		}
+    	}
+    	return null;
+    }
+    
+    public void drawPath(Path path) {
+    	if (path == null || path.path == null) {
+    		return;
+    	}
+    	
+    	StdDrawEmbedded.setPenColor(StdDrawEmbedded.BLUE);
+    	for (int[] coord : path.path) {
+    		if (coord != null && coord.length >= 2) {
+    			StdDrawEmbedded.filledCircle(coord[0] + 0.5, coord[1] + 0.5, 0.2);
+    		}
+    	}
+    	StdDrawEmbedded.show();
     }
 
     // draw the maze
