@@ -27,8 +27,8 @@ public class Node {
 		// TODO: Implement RNG for 5% entity spawn chance, then create a probability table for whether it's an enemy or interactable.
 		// Entities of type Interactable already handle the RNG for determining their type upon creation.
 		// For the boss, skip over the top-right (very last coordinate indices) or center (more complex math, but makes more sense) and guarantee a boss spawn.
-		int rng = StdRandom.uniformInt(0, 101); 		// Random number between 0 and 100 (inclusive)
-		int entityRNG = StdRandom.uniformInt(0, 101);	// Random number between 0 and 100 (inclusive)
+		int rng = StdRandom.uniformInt(0, 100); 		// Random number between 0 and 100 (exclusive)
+		int entityRNG = StdRandom.uniformInt(0, 100);	// Random number between 0 and 100 (exclusive)
 		int spawnChance = 5;							// 5% chance to spawn an entity
 		int entityEnemyChance = 50;						// Sets chance of entity being an enemy at 50%, other 50% for interactable
 		
