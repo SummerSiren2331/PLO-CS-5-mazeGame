@@ -1,6 +1,7 @@
 package mazeGame;
 
 import edu.princeton.cs.algs4.Queue;
+import edu.princeton.cs.algs4.StdRandom;
 
 /**
  * TODO: RNG spawn
@@ -26,6 +27,27 @@ public class Node {
 		// TODO: Implement RNG for 5% entity spawn chance, then create a probability table for whether it's an enemy or interactable.
 		// Entities of type Interactable already handle the RNG for determining their type upon creation.
 		// For the boss, skip over the top-right (very last coordinate indices) or center (more complex math, but makes more sense) and guarantee a boss spawn.
+		int rng = StdRandom.uniformInt(0, 101); 		// Random number between 0 and 100 (inclusive)
+		int entityRNG = StdRandom.uniformInt(0, 101);	// Random number between 0 and 100 (inclusive)
+		int spawnChance = 5;							// 5% chance to spawn an entity
+		int entityEnemyChance = 50;						// Sets chance of entity being an enemy at 50%, other 50% for interactable
+		
+		// Gets a random row and col between 0 and the maze's max rows/cols
+		int randomCol = StdRandom.uniformInt(0, mazeGameApp.cols);
+		int randomRow = StdRandom.uniformInt(0, mazeGameApp.rows);
+		
+		// if rng is within the 5 percent, run this block
+		if (rng < spawnChance) {
+			// if entityRNG aligns with making entity an enemy
+			if (entityRNG < entityEnemyChance) {
+				// 0 clue how players (or entities in general) are spawned in the game
+				// add more logic for spawning where needed
+				contents.enqueue(new Enemy(10, 10, 10, new int[] {randomCol, randomRow}));
+			}
+			else if (entityRNG > entityEnemyChance) {
+				contents.enqueue(new Interactable(new int[] {randomCol, randomRow}));
+			}
+		}
 	}
 	
 	/*
