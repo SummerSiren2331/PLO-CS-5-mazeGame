@@ -11,13 +11,15 @@ public class Enemy extends Entity {
 	public Enemy(int hp, int stamina, int dmg, int[] coords) {
 		super(hp, stamina, dmg, coords);
 		this.iconURL = "src/srcUtil/enemy.jpg";
+		this.isVisible = true;
 		
-		// Puts starting coords into path stack
-		enemyPath.addToPath(coords);
+		// No longer puts enemy starting coords into stack, as it's not a history but a prophecy for how the enemy moves.
+		// Only add starting coords to the Player path, as *that* is a history.
 	}
 	
 	// TODO: Use movement modes so they're not always telepathically seeking the player.
 	public Path findPathToPlayer() {
+		if (this.enemyPath == null) return mazeGameApp.maze.solve(coords, mazeGameApp.player.coords);
 		if (this.enemyPath.isEmpty()) {
 			return mazeGameApp.maze.solve(coords, mazeGameApp.player.coords);
 		}
@@ -37,10 +39,25 @@ public class Enemy extends Entity {
 		}
 		
 		if (!this.enemyPath.path.isEmpty()) {
-			int[] step = this.enemyPath.path.pop();
-			if (step != null && step.length >= 2 && !(mazeGameControl.isPathBlocked(new int[] {step[0], step[1]}))) {
-				coords = new int[] {step[0], step[1]};
+			int[] step = this.enemyPath.path.peek();
+			
+			if (step[1] > coords[1] && !(mazeGameControl.isPathBlocked(new int[] {step[0], step[1]}))) {
+				mazeGameControl.moveUp(this);
 			}
+			else if (step[1] < coords[1] && !(mazeGameControl.isPathBlocked(new int[] {step[0], step[1]}))) {
+				mazeGameControl.moveDown(this);
+			}
+			else if (step[0] < coords[0] && !(mazeGameControl.isPathBlocked(new int[] {step[0], step[1]}))) {
+				mazeGameControl.moveLeft(this);
+			}
+			else if (step[0] > coords[0] && !(mazeGameControl.isPathBlocked(new int[] {step[0], step[1]}))) {
+				mazeGameControl.moveRight(this);
+			}
+			
+			if (step[0] == coords[0] && step[1] == coords[1]) {
+		        enemyPath.path.pop();
+		    }
+
 		}
 	}
 }

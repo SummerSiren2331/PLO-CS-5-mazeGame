@@ -6,6 +6,8 @@ import javax.swing.JPanel;
 import javax.swing.KeyStroke;
 import javax.swing.border.EmptyBorder;
 import edu.princeton.cs.algs4.Queue;
+import edu.princeton.cs.algs4.ST;
+
 import java.awt.BorderLayout;
 import java.awt.GridLayout;
 import javax.swing.AbstractAction;
@@ -250,14 +252,15 @@ public class mazeGameApp extends JFrame {
 	}
 
 	/*
-	 * Checks the contents of a node and adds them to the queue of entities
+	 * Checks the contents of an individual node and adds them to the queue of entities
 	 */
-	private void checkContents(int i, int j) {
+	private static void checkContents(int i, int j) {
 		if (nodeMap[i][j].contents == null) return;
+		ST<Integer, Entity> contents = nodeMap[i][j].contents;
 		
-		for (Entity e : nodeMap[i][j].contents) {
+		for (Integer in : contents) {
 			//tempEQ.enqueue(e);
-			entityQ.enqueue(e);
+			entityQ.enqueue(contents.get(in));
 		}
 		/*
 		while (tempEQ != null) {
@@ -265,6 +268,17 @@ public class mazeGameApp extends JFrame {
 		}
 		*/
 	}
-
+	/*
+	 * Checks the contents of a nodeMap and adds them to the queue of entities
+	 */
+	protected static void checkContents(Node[][] tempNodeMap) {
+		if (tempNodeMap == null) return;
+		entityQ = new Queue<Entity>();
+		for (Node[] nArr : tempNodeMap) {
+			for (Node n : nArr) {
+				checkContents(n.col, n.row);
+			}
+		}
+	}
 	
 }

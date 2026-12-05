@@ -27,4 +27,12 @@ public class Path {
 	public boolean isEmpty() {
 		return path.isEmpty();
 	}
+	
+	public void reversePath() {
+		Stack<int[]> newPath = new Stack<>();
+		for (int[] i : path) {
+			newPath.push(i);
+		}
+		path = newPath;
+	}
 }

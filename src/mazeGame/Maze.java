@@ -193,6 +193,7 @@ public class Maze {
     	if (col <= 0 || row <= 0 || col > cols || row > rows) return null;
     	if (visited[col][row]) return null;
     	
+    	
     	visited[col][row] = true;
     	
     	if (col == targetCoords[0] && row == targetCoords[1]) {

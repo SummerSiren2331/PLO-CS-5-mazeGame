@@ -1,6 +1,7 @@
 package mazeGame;
 
 import edu.princeton.cs.algs4.Queue;
+import edu.princeton.cs.algs4.ST;
 
 //import java.awt.Color;
 
@@ -51,6 +52,8 @@ public class mazeGameControl {
 			tempE = (Enemy)tempQ.dequeue();
 			tempE.move();
 		}
+		
+		mazeGameApp.checkContents(mazeGameApp.nodeMap);
 	}
 
 	/*
@@ -67,25 +70,20 @@ public class mazeGameControl {
 		// For each entity, if it's not an Interactable, draw it's icon at its coordinates
 		for (Entity entity : mazeGameApp.entityQ) {
 			
-			if (!(entity instanceof Interactable)) {
-				int[] eArr = new int[] {entity.coords[0], entity.coords[1]};
-				StdDrawEmbedded.picture(eArr[0] + 0.5, eArr[1] + 0.5, entity.iconURL, height, width); // +0.5 for centering
-				StdDrawEmbedded.show();
-			} 
-			
-			else if (entity instanceof Interactable) {
-				Interactable interact = (Interactable) entity; // Cast to use the subclass-specific getter
-				if (!(interact.getRand() == 4)) { // Interactables use the index of their corresponding enum class to determine their type, 4 == trap
+			if (!(entity instanceof Player)) {
+				if (entity.isVisible) {
 					int[] eArr = new int[] {entity.coords[0], entity.coords[1]};
-					StdDrawEmbedded.picture(eArr[0] + 0.5, eArr[1] + 0.5, entity.iconURL, height, width);
-					StdDrawEmbedded.show();
+					StdDrawEmbedded.picture(eArr[0] + 0.5, eArr[1] + 0.5, entity.iconURL, height, width); // +0.5 for centering
 				}
-			}
+			} 
 		}
+		// Render player last to prevent it from disappearing.
+		int[] eArr = new int[] {mazeGameApp.player.coords[0], mazeGameApp.player.coords[1]};
+		StdDrawEmbedded.picture(eArr[0] + 0.5, eArr[1] + 0.5, mazeGameApp.player.iconURL, height, width);
 		
 		// DEBUG no icon
 		// StdDrawEmbedded.circle(px + 0.5, py + 1.5, 0.5);
-		// StdDrawEmbedded.show();
+		StdDrawEmbedded.show();
 	}
 	
 	/*
@@ -104,20 +102,37 @@ public class mazeGameControl {
 		if (!hasWall) hasWall = isPathBlocked(new int[] {px, py + 1});
 		
 		if (!hasWall) { // If no wall, allow movement
-			// Update nodeMap contents as well
-			Node tempNode = mazeGameApp.nodeMap[px][py];
-			for (Entity entity : tempNode.contents) {
-				if (e.equals(entity)) {
-					if (tempNode)
+			// Update nodeMap contents as well, start by getting the pre-movement node and opening its contents
+			Node tempNode = mazeGameApp.nodeMap[px - 1][py - 1];
+			ST<Integer, Entity> contents = tempNode.contents;
+			
+			// Find the entity in the contents ST and remove it (outside of the iteratior loop)
+			int targetIndex = 32; // 32 because max capacity is 31. This guarantees nothing of importance is deleted
+			for (Integer i : contents) {
+				if (e.equals(contents.get(i))) {
+					targetIndex = i;
 				}
 			}
+			if (contents.get(targetIndex) != null) contents.delete(targetIndex);
+			
+			// Update the node pointer to the target node and add the entity there.
+			tempNode = mazeGameApp.nodeMap[px - 1][py - 1 + 1];
+			int n = 0;
+			while (n < 31) {
+				if (tempNode.contents.get(n) == null) {
+					tempNode.contents.put(n, e);
+					break;
+				}
+				n++;
+			}
+			// TODO: Will cause issues if node capacity is reached. Currently, there is no handling for this.
 			
 			e.coords[1] += 1;
 			if (e instanceof Player) {
 				mazeGameApp.playerPath.addToPath(e.coords); // Add this coordinate to the path object for the instance of Player
+				makeTurn();
+				renderTurn();
 			}
-			makeTurn();
-			renderTurn();
 			// System.out.println(", Movement allowed"); // DEBUG
 		}
 	}
@@ -131,12 +146,34 @@ public class mazeGameControl {
 		if (!hasWall) hasWall = isPathBlocked(new int[] {px, py - 1});
 		
 		if (!hasWall) {
+			Node tempNode = mazeGameApp.nodeMap[px - 1][py - 1];
+			ST<Integer, Entity> contents = tempNode.contents;
+			
+			int targetIndex = 32;
+			for (Integer i : contents) {
+				if (e.equals(contents.get(i))) {
+					targetIndex = i;
+				}
+			}
+			if (contents.get(targetIndex) != null) contents.delete(targetIndex);
+			
+			tempNode = mazeGameApp.nodeMap[px - 1][py - 1 - 1];
+			int n = 0;
+			while (n < 31) {
+				if (tempNode.contents.get(n) == null) {
+					tempNode.contents.put(n, e);
+					break;
+				}
+				n++;
+			}
+			// TODO: Will cause issues if node capacity is reached. Currently, there is no handling for this.
+			
 			e.coords[1] -= 1;
 			if (e instanceof Player) {
 				mazeGameApp.playerPath.addToPath(e.coords); // Add this coordinate to the path object for the instance of Player
+				makeTurn();
+				renderTurn();
 			}
-			makeTurn();
-			renderTurn();
 			// System.out.println(", Movement allowed"); // DEBUG
 		}
 	}
@@ -149,12 +186,34 @@ public class mazeGameControl {
 		if (!hasWall) hasWall = isPathBlocked(new int[] {px - 1, py});
 		
 		if (!hasWall) {
+			Node tempNode = mazeGameApp.nodeMap[px - 1][py - 1];
+			ST<Integer, Entity> contents = tempNode.contents;
+			
+			int targetIndex = 32;
+			for (Integer i : contents) {
+				if (e.equals(contents.get(i))) {
+					targetIndex = i;
+				}
+			}
+			if (contents.get(targetIndex) != null) contents.delete(targetIndex);
+			
+			tempNode = mazeGameApp.nodeMap[px - 1 - 1][py - 1];
+			int n = 0;
+			while (n < 31) {
+				if (tempNode.contents.get(n) == null) {
+					tempNode.contents.put(n, e);
+					break;
+				}
+				n++;
+			}
+			// TODO: Will cause issues if node capacity is reached. Currently, there is no handling for this.
+			
 			e.coords[0] -= 1;
 			if (e instanceof Player) {
 				mazeGameApp.playerPath.addToPath(e.coords); // Add this coordinate to the path object for the instance of Player
+				makeTurn();
+				renderTurn();
 			}
-			makeTurn();
-			renderTurn();
 			// System.out.println(", Movement allowed"); // DEBUG
 		}
 	}
@@ -167,12 +226,34 @@ public class mazeGameControl {
 		if (!hasWall) hasWall = isPathBlocked(new int[] {px + 1, py});
 
 		if (!hasWall) {
+			Node tempNode = mazeGameApp.nodeMap[px - 1][py - 1];
+			ST<Integer, Entity> contents = tempNode.contents;
+			
+			int targetIndex = 32;
+			for (Integer i : contents) {
+				if (e.equals(contents.get(i))) {
+					targetIndex = i;
+				}
+			}
+			if (contents.get(targetIndex) != null) contents.delete(targetIndex);
+			
+			tempNode = mazeGameApp.nodeMap[px - 1 + 1][py - 1];
+			int n = 0;
+			while (n < 31) {
+				if (tempNode.contents.get(n) == null) {
+					tempNode.contents.put(n, e);
+					break;
+				}
+				n++;
+			}
+			// TODO: Will cause issues if node capacity is reached. Currently, there is no handling for this.
+			
 			e.coords[0] += 1;
 			if (e instanceof Player) {
 				mazeGameApp.playerPath.addToPath(e.coords); // Add this coordinate to the path object for the instance of Player
+				makeTurn();
+				renderTurn();
 			}
-			makeTurn();
-			renderTurn();
 			// System.out.println(", Movement allowed"); // DEBUG
 		}
 	}
@@ -182,21 +263,25 @@ public class mazeGameControl {
 	 */
 	protected static boolean isPathBlocked(int[] targetCoords) {
 		if (targetCoords == null) return true;
-		if (targetCoords[0] > mazeGameApp.maze.getCols() || targetCoords[1] > mazeGameApp.maze.getRows()) return true;
-			int px = targetCoords[0];
-			int py = targetCoords[1];
-			Node tempNode = mazeGameApp.nodeMap[px - 1][py - 1];
+		int px = targetCoords[0];
+		int py = targetCoords[1];
+		if (px < 1 || py < 1 || px > mazeGameApp.maze.getCols() || py > mazeGameApp.maze.getRows()) {
+		        return true;
+		    }
 			
-			if (tempNode.contents.isEmpty()) {
+		Node tempNode = mazeGameApp.nodeMap[px - 1][py - 1];
+		ST<Integer, Entity> contents = tempNode.contents;
+			
+		if (contents.isEmpty()) {
 				return false;
-			}
-			for (Entity entity : tempNode.contents) {
-				if (!(entity instanceof Interactable)) {
-					return true; // If there is an enemy at the target node, there is a wall.
-				}
-			}
-			return true;
 		}
+		for (Integer i : contents) {
+			if (!(contents.get(i) instanceof Interactable)) {
+				return true; // If there is an enemy at the target node, there is a wall.
+			}
+		}
+		return false;
+	}
 	
 	/*
 	 * Performs the logic to pick up an Interactable, add it to inventory, then returns what was picked up
