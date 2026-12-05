@@ -261,11 +261,14 @@ public class mazeGameApp extends JFrame {
 		
 		Queue<Entity> tempEQ = new Queue<>();
 		for (Entity e : nodeMap[i][j].contents) {
-			tempEQ.enqueue(e);
+			//tempEQ.enqueue(e);
+			entityQ.enqueue(e);
 		}
+		/*
 		while (tempEQ != null) {
 			entityQ.enqueue(tempEQ.dequeue());
 		}
+		*/
 	}
 
 	
