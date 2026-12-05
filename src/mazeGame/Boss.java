@@ -10,6 +10,7 @@ public class Boss extends Entity {
 	
 	public Boss(int hp, int stamina, int dmg, int[] coords) {
 		super(hp, stamina, dmg, coords);
+		this.iconURL = "src/srcUtil/boss.jpg";
 	}
 	
 	// TODO: SPECIAL ATKS

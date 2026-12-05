@@ -227,6 +227,7 @@ public class Maze {
     	return null;
     }
     
+    /*
     public void drawPath(Path path) {
     	if (path == null || path.path == null) {
     		return;
@@ -240,6 +241,7 @@ public class Maze {
     	}
     	StdDrawEmbedded.show();
     }
+    */
 
     // draw the maze
     public void draw() {

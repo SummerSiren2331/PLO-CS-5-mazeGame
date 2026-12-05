@@ -20,6 +20,7 @@ public class Player extends Entity {
 	*/
 	public Player(int hp, int stamina, int dmg, int[] coords) {
 		super(hp, stamina, dmg, coords);
+		this.iconURL = "src/srcUtil/player.jpg";
 		this.isVisible = true;
 		maxHP = hp;
 		

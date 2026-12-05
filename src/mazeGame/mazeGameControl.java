@@ -1,5 +1,7 @@
 package mazeGame;
 
+import edu.princeton.cs.algs4.Queue;
+
 //import java.awt.Color;
 
 /**
@@ -25,7 +27,7 @@ public class mazeGameControl {
 		// (Player object).useInteractable(Interactables.SPELLSCROLL);
 		
 		Path solutionPath = maze.solve(currentPlayerCoords, targetCoords);
-		maze.drawPath(solutionPath);
+		// TODO: uncomment when enemy rendering issue is fixed // maze.drawPath(solutionPath);
 	}
 	
 	/*
@@ -37,10 +39,17 @@ public class mazeGameControl {
 		// Use depth-first-search from current position to player's position?
 		// Gives it path to player, but acts "dumb" by checking every possible path before "reaching" the player
 		// i.e. it's slow? Also, we'd need to use an algorithm to find that path, because we only track them from the enemies starting positions.
+		Queue<Enemy> tempQ = new Queue<>();
 		for (Entity entity : mazeGameApp.entityQ) {
 			if (entity instanceof Enemy) {
-				((Enemy) entity).move();
+				tempQ.enqueue((Enemy)entity);;
 			}
+		}
+		
+		Enemy tempE = new Enemy(100, 100, 10, null);
+		while (!tempQ.isEmpty()) {
+			tempE = (Enemy)tempQ.dequeue();
+			tempE.move();
 		}
 	}
 
@@ -61,6 +70,7 @@ public class mazeGameControl {
 			if (!(entity instanceof Interactable)) {
 				int[] eArr = new int[] {entity.coords[0], entity.coords[1]};
 				StdDrawEmbedded.picture(eArr[0] + 0.5, eArr[1] + 0.5, entity.iconURL, height, width); // +0.5 for centering
+				StdDrawEmbedded.show();
 			} 
 			
 			else if (entity instanceof Interactable) {
@@ -68,10 +78,11 @@ public class mazeGameControl {
 				if (!(interact.getRand() == 4)) { // Interactables use the index of their corresponding enum class to determine their type, 4 == trap
 					int[] eArr = new int[] {entity.coords[0], entity.coords[1]};
 					StdDrawEmbedded.picture(eArr[0] + 0.5, eArr[1] + 0.5, entity.iconURL, height, width);
+					StdDrawEmbedded.show();
 				}
 			}
 		}
-		StdDrawEmbedded.show();
+		
 		// DEBUG no icon
 		// StdDrawEmbedded.circle(px + 0.5, py + 1.5, 0.5);
 		// StdDrawEmbedded.show();
@@ -89,7 +100,18 @@ public class mazeGameControl {
 		boolean[][] boolArr = mazeGameApp.maze.north;
 		boolean hasWall = boolArr[px][py]; // Does this coordinate have a wall to the north?
 		
+		// Check if enemy is blocking the path
+		if (!hasWall) hasWall = isPathBlocked(new int[] {px, py + 1});
+		
 		if (!hasWall) { // If no wall, allow movement
+			// Update nodeMap contents as well
+			Node tempNode = mazeGameApp.nodeMap[px][py];
+			for (Entity entity : tempNode.contents) {
+				if (e.equals(entity)) {
+					if (tempNode)
+				}
+			}
+			
 			e.coords[1] += 1;
 			if (e instanceof Player) {
 				mazeGameApp.playerPath.addToPath(e.coords); // Add this coordinate to the path object for the instance of Player
@@ -99,11 +121,14 @@ public class mazeGameControl {
 			// System.out.println(", Movement allowed"); // DEBUG
 		}
 	}
+
 	public static void moveDown(Entity e) {
 		int px = e.coords[0];
 		int py = e.coords[1];
 		boolean[][] boolArr = mazeGameApp.maze.south;
 		boolean hasWall = boolArr[px][py];
+		
+		if (!hasWall) hasWall = isPathBlocked(new int[] {px, py - 1});
 		
 		if (!hasWall) {
 			e.coords[1] -= 1;
@@ -121,6 +146,8 @@ public class mazeGameControl {
 		boolean[][] boolArr = mazeGameApp.maze.west;
 		boolean hasWall = boolArr[px][py];
 		
+		if (!hasWall) hasWall = isPathBlocked(new int[] {px - 1, py});
+		
 		if (!hasWall) {
 			e.coords[0] -= 1;
 			if (e instanceof Player) {
@@ -136,6 +163,8 @@ public class mazeGameControl {
 		int py = e.coords[1];
 		boolean[][] boolArr = mazeGameApp.maze.east;
 		boolean hasWall = boolArr[px][py];
+		
+		if (!hasWall) hasWall = isPathBlocked(new int[] {px + 1, py});
 
 		if (!hasWall) {
 			e.coords[0] += 1;
@@ -147,6 +176,27 @@ public class mazeGameControl {
 			// System.out.println(", Movement allowed"); // DEBUG
 		}
 	}
+	
+	/*
+	 * Checks if the target coordinate is currently occupied by a non-interactable
+	 */
+	protected static boolean isPathBlocked(int[] targetCoords) {
+		if (targetCoords == null) return true;
+		if (targetCoords[0] > mazeGameApp.maze.getCols() || targetCoords[1] > mazeGameApp.maze.getRows()) return true;
+			int px = targetCoords[0];
+			int py = targetCoords[1];
+			Node tempNode = mazeGameApp.nodeMap[px - 1][py - 1];
+			
+			if (tempNode.contents.isEmpty()) {
+				return false;
+			}
+			for (Entity entity : tempNode.contents) {
+				if (!(entity instanceof Interactable)) {
+					return true; // If there is an enemy at the target node, there is a wall.
+				}
+			}
+			return true;
+		}
 	
 	/*
 	 * Performs the logic to pick up an Interactable, add it to inventory, then returns what was picked up

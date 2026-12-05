@@ -255,7 +255,6 @@ public class mazeGameApp extends JFrame {
 	private void checkContents(int i, int j) {
 		if (nodeMap[i][j].contents == null) return;
 		
-		Queue<Entity> tempEQ = new Queue<>();
 		for (Entity e : nodeMap[i][j].contents) {
 			//tempEQ.enqueue(e);
 			entityQ.enqueue(e);
