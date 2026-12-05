@@ -15,22 +15,23 @@ public class Enemy extends Entity {
 		enemyPath.addToPath(coords);
 	}
 	
-	public Path findPathToPlayer(Maze maze, Player player) {
-		return maze.solve(coords, player.coords);
+	// TODO: Use movement modes so they're not always telepathically seeking the player.
+	public Path findPathToPlayer() {
+		return mazeGameApp.maze.solve(coords, mazeGameApp.player.coords);
 	}
 	
-	public void move(Maze maze, Player player) {
-		if (maze == null || player == null || player.coords == null) return;
+	public void move() {
+		if (mazeGameApp.player == null || mazeGameApp.player.coords == null) return;
 		
-		enemyPath = findPathToPlayer(maze, player);
+		enemyPath = findPathToPlayer();
 		
 		int[] top = enemyPath.path.peek();
 		if (top != null && top[0] == coords[0] && top[1] == coords[1]) {
-			enemyPath.path.pop();
+			enemyPath.path.dequeue();
 		}
 		
 		if (!enemyPath.path.isEmpty()) {
-			int[] step = enemyPath.path.pop();
+			int[] step = enemyPath.path.dequeue();
 			if (step != null && step.length >= 2) {
 				coords = new int[] {step[0], step[1]};
 			}

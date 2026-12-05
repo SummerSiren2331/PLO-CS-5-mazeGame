@@ -188,7 +188,6 @@ public class mazeGameApp extends JFrame {
 		    public void actionPerformed(ActionEvent e) {
 		    	// System.out.println("W KEY DETECTED");
 		    	mazeGameControl.moveUp(player);
-		    	mazeGameControl.renderTurn();
 		    }
 		});
 		actionMap.put("moveDown", new AbstractAction() {
@@ -196,7 +195,6 @@ public class mazeGameApp extends JFrame {
 		    public void actionPerformed(ActionEvent e) {
 		    	// System.out.println("S KEY DETECTED");
 		        mazeGameControl.moveDown(player);
-		        mazeGameControl.renderTurn();
 		    }
 		});
 		actionMap.put("moveLeft", new AbstractAction() {
@@ -204,7 +202,6 @@ public class mazeGameApp extends JFrame {
 		    public void actionPerformed(ActionEvent e) {
 		    	// System.out.println("A KEY DETECTED");
 		        mazeGameControl.moveLeft(player);
-		        mazeGameControl.renderTurn();
 		    }
 		});
 		actionMap.put("moveRight", new AbstractAction() {
@@ -212,7 +209,6 @@ public class mazeGameApp extends JFrame {
 		    public void actionPerformed(ActionEvent e) {
 		        mazeGameControl.moveRight(player);
 		        // System.out.println("D KEY DETECTED");
-		        mazeGameControl.renderTurn();
 		    }
 		});
 	}

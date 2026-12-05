@@ -31,15 +31,16 @@ public class mazeGameControl {
 	/*
 	 * Moves the enemies and redraws the frame each turn
 	 */
-	public static void makeTurn(Entity entity) { 
+	public static void makeTurn() { 
 		// TODO move all enemies closer to the player, doesn't have to always be the best path either. Let them be dumb.
 		// This method is called AFTER the player makes their movements, and BEFORE the repaint
 		// Use depth-first-search from current position to player's position?
 		// Gives it path to player, but acts "dumb" by checking every possible path before "reaching" the player
 		// i.e. it's slow? Also, we'd need to use an algorithm to find that path, because we only track them from the enemies starting positions.
-		
-		if (entity instanceof Enemy) {
-			((Enemy) entity).move(mazeGameApp.maze, mazeGameApp.player);
+		for (Entity entity : mazeGameApp.entityQ) {
+			if (entity instanceof Enemy) {
+				((Enemy) entity).move();
+			}
 		}
 	}
 
@@ -66,7 +67,7 @@ public class mazeGameControl {
 				Interactable interact = (Interactable) entity; // Cast to use the subclass-specific getter
 				if (!(interact.getRand() == 4)) { // Interactables use the index of their corresponding enum class to determine their type, 4 == trap
 					int[] eArr = new int[] {entity.coords[0], entity.coords[1]};
-					StdDrawEmbedded.picture(eArr[0], eArr[1], entity.iconURL, height, width);
+					StdDrawEmbedded.picture(eArr[0] + 0.5, eArr[1] + 0.5, entity.iconURL, height, width);
 				}
 			}
 		}
@@ -93,6 +94,8 @@ public class mazeGameControl {
 			if (e instanceof Player) {
 				mazeGameApp.playerPath.addToPath(e.coords); // Add this coordinate to the path object for the instance of Player
 			}
+			makeTurn();
+			renderTurn();
 			// System.out.println(", Movement allowed"); // DEBUG
 		}
 	}
@@ -103,10 +106,12 @@ public class mazeGameControl {
 		boolean hasWall = boolArr[px][py];
 		
 		if (!hasWall) {
-			e.coords[1] -= 1;		py -=1;
+			e.coords[1] -= 1;
 			if (e instanceof Player) {
 				mazeGameApp.playerPath.addToPath(e.coords); // Add this coordinate to the path object for the instance of Player
 			}
+			makeTurn();
+			renderTurn();
 			// System.out.println(", Movement allowed"); // DEBUG
 		}
 	}
@@ -117,10 +122,12 @@ public class mazeGameControl {
 		boolean hasWall = boolArr[px][py];
 		
 		if (!hasWall) {
-			e.coords[0] -= 1;		px -=1;
+			e.coords[0] -= 1;
 			if (e instanceof Player) {
 				mazeGameApp.playerPath.addToPath(e.coords); // Add this coordinate to the path object for the instance of Player
 			}
+			makeTurn();
+			renderTurn();
 			// System.out.println(", Movement allowed"); // DEBUG
 		}
 	}
@@ -131,10 +138,12 @@ public class mazeGameControl {
 		boolean hasWall = boolArr[px][py];
 
 		if (!hasWall) {
-			e.coords[0] += 1;		px +=1;
+			e.coords[0] += 1;
 			if (e instanceof Player) {
 				mazeGameApp.playerPath.addToPath(e.coords); // Add this coordinate to the path object for the instance of Player
 			}
+			makeTurn();
+			renderTurn();
 			// System.out.println(", Movement allowed"); // DEBUG
 		}
 	}

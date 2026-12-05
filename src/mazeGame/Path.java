@@ -1,6 +1,6 @@
 package mazeGame;
 
-import edu.princeton.cs.algs4.Stack;
+import edu.princeton.cs.algs4.Queue;
 
 /**
  * This class keeps track of the path of a character, it would be nice but not required to also track backtracking
@@ -9,7 +9,7 @@ import edu.princeton.cs.algs4.Stack;
 public class Path {
 	
 	// Stack of Nodes instead of NodeMaps, use the coords of a nodemap and the coords of a player for functionality.
-	Stack<int[]> path = new Stack<>();
+	Queue<int[]> path = new Queue<>();
 	
 	int currentRow;
 	int currentCol;
@@ -19,6 +19,6 @@ public class Path {
 		currentRow = coords[1];
 		int[] currentPlayerCoords = {currentCol, currentRow};
 		
-		path.push(currentPlayerCoords);
+		path.enqueue(currentPlayerCoords);
 	}
 }

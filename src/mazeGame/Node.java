@@ -32,9 +32,9 @@ public class Node {
 		int spawnChance = 5;							// 5% chance to spawn an entity
 		int entityEnemyChance = 50;						// Sets chance of entity being an enemy at 50%, other 50% for interactable
 		
-		// Gets a random row and col between 0 and the maze's max rows/cols
-		int randomCol = StdRandom.uniformInt(0, mazeGameApp.cols);
-		int randomRow = StdRandom.uniformInt(0, mazeGameApp.rows);
+		// Gets a random row and col between 1 and the maze's max rows/cols
+		int randomCol = StdRandom.uniformInt(1, mazeGameApp.cols + 1);
+		int randomRow = StdRandom.uniformInt(1, mazeGameApp.rows + 1);
 		
 		// if rng is within the 5 percent, run this block
 		if (rng < spawnChance) {
