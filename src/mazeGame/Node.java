@@ -6,6 +6,11 @@ import edu.princeton.cs.algs4.StdRandom;
 
 /**
  * TODO: RNG spawn
+ * 
+ * Class that's used to hold information regarding its
+ * coordinates and the contents within each Node grid such
+ * as the player, enemies, and interactables.
+ * 
  * @author Alex Tra, Morgan Fidler
  */
 public class Node {
