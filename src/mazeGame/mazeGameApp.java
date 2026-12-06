@@ -17,12 +17,17 @@ import javax.swing.JCheckBox;
 import javax.swing.JComponent;
 import java.awt.FlowLayout;
 import javax.swing.SwingConstants;
+import javax.swing.SwingUtilities;
+import javax.swing.Timer;
+
 import java.awt.Font;
 import java.awt.Dimension;
 import java.awt.event.ActionEvent;
 import java.awt.event.KeyEvent;
 import javax.swing.JLabel;
 import javax.swing.JButton;
+import javax.swing.JRadioButton;
+import java.awt.event.ActionListener;
 
 /**
  * This is the main app/GUI of the game
@@ -44,6 +49,7 @@ public class mazeGameApp extends JFrame {
 	protected int recordTime = 0; // update only if current time is LESS THAN record OR if record = 0.
 	protected static JLabel lblCurrentTimer = new JLabel("currentTime");
 	protected int currentTime = 0; // use nanotime and update every second
+	protected static JLabel lblTime = new JLabel("00:00");
 	
 	protected static Maze maze;
 	protected static Node[][] nodeMap;
@@ -52,6 +58,10 @@ public class mazeGameApp extends JFrame {
 	public static Queue<Entity> entityQ = new Queue<>();
 	
 	protected static long start;
+	
+	protected static long startTime = 0;
+    protected static long elapsedBeforePause = 0;
+    protected static boolean running = false;
 
 	/**
 	 * Launch the application.
@@ -68,9 +78,18 @@ public class mazeGameApp extends JFrame {
 	        }
 	    });
 	    
-	    int BILLION = 1_000_000_000;
-	    start = System.nanoTime();
-	    // TODO: implement time tracking
+	    SwingUtilities.invokeLater(() -> {
+            Timer timer = new Timer(50, e -> {
+                long totalElapsed = elapsedBeforePause + (System.currentTimeMillis() - startTime);
+                lblTime.setText(formatTime(totalElapsed));
+            });
+
+            // 2. Now these assignments work without errors
+            startTime = System.currentTimeMillis();
+            running = true;
+            timer.start();
+        });
+	    
 	}
 
 	/**
@@ -99,17 +118,12 @@ public class mazeGameApp extends JFrame {
 		settingsPanel.add(timerPanel);
 		timerPanel.setLayout(new BorderLayout(0, 0));
 		
-		lblCurrentTimer = new JLabel("currentTime");
+		lblCurrentTimer = new JLabel("Current Time:");
 		lblCurrentTimer.setFont(new Font("Tahoma", Font.BOLD, 24));
 		lblCurrentTimer.setHorizontalAlignment(SwingConstants.CENTER);
 		timerPanel.add(lblCurrentTimer, BorderLayout.NORTH);
 		
-		lblRecordTimer = new JLabel("recordTime");
-		lblRecordTimer.setHorizontalAlignment(SwingConstants.CENTER);
-		lblRecordTimer.setFont(new Font("Tahoma", Font.BOLD, 24));
-		timerPanel.add(lblRecordTimer, BorderLayout.SOUTH);
-		
-		JLabel lblTime = new JLabel("<html>00:00<br>00:00</html>");
+		lblTime = new JLabel("00:00");
 		lblTime.setFont(new Font("Tahoma", Font.PLAIN, 18));
 		lblTime.setHorizontalAlignment(SwingConstants.CENTER);
 		timerPanel.add(lblTime, BorderLayout.CENTER);
@@ -120,31 +134,21 @@ public class mazeGameApp extends JFrame {
 		fl_algsPanel.setAlignment(FlowLayout.LEFT);
 		settingsPanel.add(algsPanel);
 		
-		JCheckBox alg1ChkBox = new JCheckBox("DFS ");
-		alg1ChkBox.setVerticalAlignment(SwingConstants.TOP);
-		alg1ChkBox.setFont(new Font("Tahoma", Font.PLAIN, 12));
-		algsPanel.add(alg1ChkBox);
-		
-		JCheckBox alg2ChkBox = new JCheckBox("BFS");
-		alg2ChkBox.setVerticalAlignment(SwingConstants.TOP);
-		alg2ChkBox.setFont(new Font("Tahoma", Font.PLAIN, 12));
-		algsPanel.add(alg2ChkBox);
+		JButton btnDFS = new JButton("     DFS     ");
+		btnDFS.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				mazeGameControl.spellScrollSolve(maze);
+				// System.out.println("Solving..."); // DEBUG
+			}
+		});
+		btnDFS.setFont(new Font("Tahoma", Font.BOLD, 24));
+		algsPanel.add(btnDFS);
 		
 		JPanel controlPanel = new JPanel();
 		controlPanel.setPreferredSize(new Dimension(420, 135));
 		FlowLayout fl_controlPanel = (FlowLayout) controlPanel.getLayout();
 		fl_controlPanel.setAlignment(FlowLayout.LEFT);
 		settingsPanel.add(controlPanel);
-		
-		JCheckBox swordChkBox = new JCheckBox("Attack without Sword?");
-		swordChkBox.setVerticalAlignment(SwingConstants.TOP);
-		swordChkBox.setFont(new Font("Tahoma", Font.PLAIN, 12));
-		controlPanel.add(swordChkBox);
-		
-		JCheckBox pathChkBox = new JCheckBox("Show path to start");
-		pathChkBox.setVerticalAlignment(SwingConstants.TOP);
-		pathChkBox.setFont(new Font("Tahoma", Font.PLAIN, 12));
-		controlPanel.add(pathChkBox);
 		
 		JPanel initPanel = new JPanel();
 		FlowLayout fl_initPanel = (FlowLayout) initPanel.getLayout();
@@ -154,12 +158,16 @@ public class mazeGameApp extends JFrame {
 		JButton btnGenerate = new JButton("GENERATE \nMAZE");
 		btnGenerate.setPreferredSize(new Dimension(420, 115));
 		btnGenerate.setFont(new Font("Tahoma", Font.BOLD, 44));
-		// btnGenerate.addActionListener(e -> initMaze()); // TODO: make it so the old maze is done away with or set to invisible
+		btnGenerate.addActionListener(e -> { generateMaze();});
 		initPanel.add(btnGenerate);
 		
 		mazePanel = new JPanel();
 		mazePanel.setLayout(new BorderLayout());
 		mazeGame.add(mazePanel, BorderLayout.CENTER);
+	}
+
+	private void generateMaze() {
+		initMaze();
 	}
 
 	/*
@@ -238,17 +246,17 @@ public class mazeGameApp extends JFrame {
 	    maze = new Maze(cols, rows, nodeMap);
 	    
 	    // Embed the maze panel
+	    mazePanel.removeAll();
 	    mazePanel.add(StdDrawEmbedded.getDrawPanel(), BorderLayout.CENTER);
 	    mazePanel.revalidate();
 	    mazePanel.repaint();
-	    
-	    // Draw the maze
+
 	    StdDrawEmbedded.enableDoubleBuffering();
+	    StdDrawEmbedded.clear();
 	    maze.draw();
 	    StdDrawEmbedded.saveBackground();
-	    StdDrawEmbedded.show();
 	    mazeGameControl.renderTurn();
-	    // mazeGameControl.spellScrollSolve(maze); // Remove before shipping, use only to use the scroll
+	    StdDrawEmbedded.show();
 	}
 
 	/*
@@ -280,5 +288,15 @@ public class mazeGameApp extends JFrame {
 			}
 		}
 	}
+	
+	/*
+	 * Formats time into a string
+	 */
+	 private static String formatTime(long millis) {
+		 long minutes = (millis / 60000) % 60;
+	     long seconds = (millis / 1000) % 60;
+	     long tenths = (millis / 100) % 10;
+	     return String.format("%02d:%02d.%d", minutes, seconds, tenths);
+	 }
 	
 }

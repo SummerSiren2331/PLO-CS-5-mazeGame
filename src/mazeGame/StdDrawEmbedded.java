@@ -813,6 +813,9 @@ public final class StdDrawEmbedded implements ActionListener, MouseListener, Mou
 
      	// set the pen color
         offscreen.setColor(DEFAULT_PEN_COLOR);
+        
+        background.setBackground(DEFAULT_BACKGROUND_COLOR);
+        background.clearRect(0, 0, width, height);
 
         // add antialiasing and other rendering hints
         applyRenderingHints();
@@ -824,6 +827,7 @@ public final class StdDrawEmbedded implements ActionListener, MouseListener, Mou
      * -Morgan Fidler
      */
     public static void saveBackground() {
+    	background.clearRect(0, 0, width, height);
         background.drawImage(offscreenImage, 0, 0, null);
     }
 

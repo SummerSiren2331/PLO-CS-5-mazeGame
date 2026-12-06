@@ -11,6 +11,7 @@ import edu.princeton.cs.algs4.ST;
  */
 public class mazeGameControl {
 	//private static  oldIcon;
+	private static Path solutionPath;
 	
 	/* Returns color based on enum (or is there a better way to do this?)
 	public Color setColor(Palette p) {
@@ -20,15 +21,12 @@ public class mazeGameControl {
 	
 	// Uses the spell scroll item
 	protected static void spellScrollSolve(Maze maze) {
-		int[] currentPlayerCoords = mazeGameApp.playerPath.path.peek();
+		int[] currentPlayerCoords;
+		if (!mazeGameApp.playerPath.path.isEmpty()) {
+			currentPlayerCoords = mazeGameApp.playerPath.path.peek();
+		} else currentPlayerCoords = new int[] {1, 1};
 		int[] targetCoords = new int[] {maze.getCols() / 2, maze.getRows() / 2};
-		new Thread(() -> maze.solve(currentPlayerCoords, targetCoords)).start();
-
-		// FUNCTIONALITY CAN BE FOUND IN PLAYER CLASS
-		// (Player object).useInteractable(Interactables.SPELLSCROLL);
-		
-		Path solutionPath = maze.solve(currentPlayerCoords, targetCoords);
-		// TODO: uncomment when enemy rendering issue is fixed // maze.drawPath(solutionPath);
+		new Thread(() -> maze.drawPath(maze.solve(currentPlayerCoords, targetCoords))).start();
 	}
 	
 	/*

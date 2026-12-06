@@ -1,5 +1,7 @@
 package mazeGame;
 
+import edu.princeton.cs.algs4.SET;
+
 import edu.princeton.cs.algs4.StdRandom;
 
 /******************************************************************************
@@ -228,21 +230,22 @@ public class Maze {
     	return null;
     }
     
-    /*
+    
     public void drawPath(Path path) {
     	if (path == null || path.path == null) {
     		return;
     	}
-    	
-    	StdDrawEmbedded.setPenColor(StdDrawEmbedded.BLUE);
-    	for (int[] coord : path.path) {
-    		if (coord != null && coord.length >= 2) {
-    			StdDrawEmbedded.filledCircle(coord[0] + 0.5, coord[1] + 0.5, 0.2);
-    		}
-    	}
+
+        StdDrawEmbedded.setPenColor(StdDrawEmbedded.BLUE);
+        for (int[] coord : path.path) {
+            if (coord != null && coord.length >= 2) {
+                StdDrawEmbedded.filledCircle(coord[0] + 0.5, coord[1] + 0.5, 0.2);
+            }
+        }
+        
     	StdDrawEmbedded.show();
     }
-    */
+    
 
     // draw the maze
     public void draw() {
