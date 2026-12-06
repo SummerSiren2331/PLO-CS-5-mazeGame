@@ -1,7 +1,10 @@
 package mazeGame;
 
 /**
- * TODO
+ * Subclass of Entity that creates a basic
+ * enemy that roams the maze using DFS from
+ * its current position to the player's coordinates.
+ * 
  * @author Alex Tra
  */
 public class Enemy extends Entity {

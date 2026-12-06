@@ -3,7 +3,10 @@ package mazeGame;
 import edu.princeton.cs.algs4.StdRandom;
 
 /**
- * TODO
+ * Subclass of entity that creates the boss with
+ * the unique ability to have a chance of tripling
+ * their damage, acting as a "special attack".
+ * 
  * @author Alex Tra
  */
 public class Boss extends Entity {

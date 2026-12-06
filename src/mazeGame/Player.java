@@ -3,6 +3,9 @@ package mazeGame;
 import edu.princeton.cs.algs4.ST;
 
 /**
+ * Subclass of Entity that creates a controllable
+ * player that can navigate through the maze and interact
+ * with interactables and enemies in the maze.
  * 
  * @author Alex Tra + Morgan Fidler
  */
